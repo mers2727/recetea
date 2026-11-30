@@ -1,0 +1,757 @@
+openapi: 3.0.1
+info:
+  title: Recetea API
+  description: |
+    API REST de **Recetea**, una plataforma para compartir recetas de cocina.
+
+    **Autenticación:** `POST /auth/login` (o `/auth/register`) devuelve un token JWT.
+    Las rutas protegidas necesitan la cabecera `Authorization: Bearer <token>`.
+    En Swagger UI pulsa **Authorize** y pega el token.
+
+    **Formato de respuesta:** las respuestas correctas tienen la forma `{ "data": ..., "message": "..." }`
+    y los errores `{ "error": { "code": 400, "message": "...", "details": [...] } }`.
+  version: "1.0.0"
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+servers:
+  - url: http://localhost:3000/api/v1
+    description: Desarrollo local / Docker
+tags:
+  - name: Sistema
+    description: Estado del servicio y datos auxiliares
+  - name: Autenticación
+    description: Registro, inicio de sesión y usuario actual
+  - name: Recetas
+    description: CRUD de recetas, búsqueda y favoritos
+  - name: Reseñas
+    description: Valoraciones de las recetas
+  - name: Usuarios
+    description: Perfil público y cuenta propia
+  - name: Administración
+    description: Solo para usuarios con rol admin
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      description: Identificador de MongoDB (24 caracteres hexadecimales)
+      schema:
+        type: string
+        example: 674a1b2c3d4e5f6a7b8c9d0e
+    Page:
+      name: page
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    Limit:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 50
+  responses:
+    BadRequest:
+      description: Datos no válidos
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            error:
+              code: 400
+              message: Los datos enviados no son válidos
+              details:
+                - field: email
+                  message: Introduce un email válido
+    Unauthorized:
+      description: Falta el token o no es válido
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            error:
+              code: 401
+              message: Debes iniciar sesión para realizar esta acción
+              details: []
+    Forbidden:
+      description: No tienes permisos (rol o propiedad)
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: Recurso no encontrado
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Conflict:
+      description: El recurso ya existe
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: integer
+            message:
+              type: string
+            details:
+              type: array
+              items:
+                type: object
+                properties:
+                  field:
+                    type: string
+                  message:
+                    type: string
+    Pagination:
+      type: object
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+        pages:
+          type: integer
+    User:
+      type: object
+      properties:
+        _id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum: [user, admin]
+        bio:
+          type: string
+        favorites:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+          format: date-time
+    AuthResult:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            token:
+              type: string
+              example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+            user:
+              $ref: "#/components/schemas/User"
+        message:
+          type: string
+    RecipeInput:
+      type: object
+      required: [title, description, ingredients, steps, prepTime, servings, difficulty, category]
+      properties:
+        title:
+          type: string
+          example: Tortilla de patatas
+        description:
+          type: string
+          example: La tortilla de toda la vida, jugosa por dentro.
+        ingredients:
+          type: array
+          items:
+            type: string
+          example: ["5 huevos", "600 g de patatas", "1 cebolla"]
+        steps:
+          type: array
+          items:
+            type: string
+          example: ["Pelar y cortar las patatas.", "Freír a fuego suave.", "Cuajar con el huevo."]
+        prepTime:
+          type: integer
+          description: Minutos
+          example: 45
+        servings:
+          type: integer
+          example: 4
+        difficulty:
+          type: string
+          enum: [facil, media, dificil]
+        category:
+          type: string
+          enum: [entrante, principal, arroz, ensalada, sopa, postre, desayuno, bebida]
+        tags:
+          type: array
+          items:
+            type: string
+          example: ["clásico", "vegetariano"]
+        imageUrl:
+          type: string
+          description: Opcional. Debe empezar por https://
+    Recipe:
+      allOf:
+        - $ref: "#/components/schemas/RecipeInput"
+        - type: object
+          properties:
+            _id:
+              type: string
+            author:
+              type: object
+              properties:
+                _id:
+                  type: string
+                name:
+                  type: string
+            ratingAvg:
+              type: number
+              example: 4.5
+            ratingCount:
+              type: integer
+              example: 2
+            createdAt:
+              type: string
+              format: date-time
+    Review:
+      type: object
+      properties:
+        _id:
+          type: string
+        recipe:
+          type: string
+        user:
+          type: object
+          properties:
+            _id:
+              type: string
+            name:
+              type: string
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+        comment:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+
+paths:
+  /health:
+    get:
+      tags: [Sistema]
+      summary: Estado del servicio y de la base de datos
+      responses:
+        "200":
+          description: Servicio operativo
+          content:
+            application/json:
+              example:
+                data:
+                  status: ok
+                  database: up
+        "503":
+          description: Base de datos no disponible
+  /meta:
+    get:
+      tags: [Sistema]
+      summary: Categorías y dificultades disponibles
+      responses:
+        "200":
+          description: OK
+
+  /auth/register:
+    post:
+      tags: [Autenticación]
+      summary: Crear una cuenta (devuelve un token)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name:
+                  type: string
+                  example: Ana López
+                email:
+                  type: string
+                  example: ana@example.com
+                password:
+                  type: string
+                  description: 8-72 caracteres, al menos una letra y un número
+                  example: Secreta123
+      responses:
+        "201":
+          description: Cuenta creada
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /auth/login:
+    post:
+      tags: [Autenticación]
+      summary: Iniciar sesión (devuelve un token)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                  example: lucia@recetea.dev
+                password:
+                  type: string
+                  example: Lucia1234!
+      responses:
+        "200":
+          description: Sesión iniciada
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResult"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /auth/me:
+    get:
+      tags: [Autenticación]
+      summary: Datos del usuario autenticado
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OK
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /recipes:
+    get:
+      tags: [Recetas]
+      summary: Listar y buscar recetas (paginado)
+      parameters:
+        - name: q
+          in: query
+          description: Texto a buscar en título, etiquetas e ingredientes
+          schema:
+            type: string
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: difficulty
+          in: query
+          schema:
+            type: string
+            enum: [facil, media, dificil]
+        - name: maxTime
+          in: query
+          description: Tiempo máximo en minutos
+          schema:
+            type: integer
+        - name: author
+          in: query
+          description: Id del autor
+          schema:
+            type: string
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [recent, rating, quick]
+            default: recent
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Lista de recetas
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Recipe"
+                  pagination:
+                    $ref: "#/components/schemas/Pagination"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+    post:
+      tags: [Recetas]
+      summary: Publicar una receta
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RecipeInput"
+      responses:
+        "201":
+          description: Receta creada
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /recipes/{id}:
+    parameters:
+      - $ref: "#/components/parameters/Id"
+    get:
+      tags: [Recetas]
+      summary: Detalle de una receta
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: "#/components/schemas/Recipe"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      tags: [Recetas]
+      summary: Editar una receta (autor o admin)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RecipeInput"
+      responses:
+        "200":
+          description: Receta actualizada
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      tags: [Recetas]
+      summary: Borrar una receta y sus reseñas (autor o admin)
+      security:
+        - bearerAuth: []
+      responses:
+        "204":
+          description: Receta eliminada
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /recipes/{id}/favorite:
+    parameters:
+      - $ref: "#/components/parameters/Id"
+    post:
+      tags: [Recetas]
+      summary: Añadir a favoritas
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Añadida
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      tags: [Recetas]
+      summary: Quitar de favoritas
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Eliminada
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /recipes/{id}/reviews:
+    parameters:
+      - $ref: "#/components/parameters/Id"
+    get:
+      tags: [Reseñas]
+      summary: Reseñas de una receta
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Review"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    post:
+      tags: [Reseñas]
+      summary: Valorar una receta (una vez por usuario y nunca la propia)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [rating]
+              properties:
+                rating:
+                  type: integer
+                  minimum: 1
+                  maximum: 5
+                  example: 5
+                comment:
+                  type: string
+                  example: ¡Buenísima!
+      responses:
+        "201":
+          description: Reseña creada (se recalcula la media de la receta)
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: No se puede valorar la receta propia
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /reviews/{id}:
+    parameters:
+      - $ref: "#/components/parameters/Id"
+    delete:
+      tags: [Reseñas]
+      summary: Borrar una reseña (su autor o admin)
+      security:
+        - bearerAuth: []
+      responses:
+        "204":
+          description: Reseña eliminada
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /users/{id}:
+    parameters:
+      - $ref: "#/components/parameters/Id"
+    get:
+      tags: [Usuarios]
+      summary: Perfil público y estadísticas de un usuario
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              example:
+                data:
+                  user:
+                    _id: 674a1b2c3d4e5f6a7b8c9d0e
+                    name: Lucía Martín
+                    bio: Cocina de mercado
+                    role: user
+                  stats:
+                    recipes: 5
+                    reviewsReceived: 9
+                    avgRating: 4.6
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /users/me:
+    patch:
+      tags: [Usuarios]
+      summary: Editar mi nombre y biografía
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                bio:
+                  type: string
+      responses:
+        "200":
+          description: Perfil actualizado
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    delete:
+      tags: [Usuarios]
+      summary: Borrar mi cuenta y todo mi contenido (pide la contraseña)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [password]
+              properties:
+                password:
+                  type: string
+      responses:
+        "204":
+          description: Cuenta eliminada
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /users/me/password:
+    put:
+      tags: [Usuarios]
+      summary: Cambiar mi contraseña
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [currentPassword, newPassword]
+              properties:
+                currentPassword:
+                  type: string
+                newPassword:
+                  type: string
+      responses:
+        "200":
+          description: Contraseña actualizada
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /users/me/favorites:
+    get:
+      tags: [Usuarios]
+      summary: Mis recetas favoritas
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OK
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /admin/stats:
+    get:
+      tags: [Administración]
+      summary: Estadísticas de la plataforma
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OK
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /admin/users:
+    get:
+      tags: [Administración]
+      summary: Listar usuarios
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: q
+          in: query
+          description: Buscar por nombre o email
+          schema:
+            type: string
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Lista de usuarios con su número de recetas
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /admin/users/{id}/role:
+    parameters:
+      - $ref: "#/components/parameters/Id"
+    patch:
+      tags: [Administración]
+      summary: Cambiar el rol de un usuario (no el propio)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [role]
+              properties:
+                role:
+                  type: string
+                  enum: [user, admin]
+      responses:
+        "200":
+          description: Rol actualizado
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /admin/users/{id}:
+    parameters:
+      - $ref: "#/components/parameters/Id"
+    delete:
+      tags: [Administración]
+      summary: Borrar un usuario y todo su contenido (no el propio)
+      security:
+        - bearerAuth: []
+      responses:
+        "204":
+          description: Usuario eliminado
+        "400":
+          description: No puedes borrarte a ti mismo
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/NotFound"
