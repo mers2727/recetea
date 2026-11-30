@@ -1,0 +1,52 @@
+# Integración continua: en cada push o pull request a main/develop se comprueba que
+# el proyecto instala, que no hay errores de sintaxis y que arranca con Docker Compose.
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Comprobar la sintaxis de los ficheros JavaScript
+        run: for f in $(find src scripts public/js -name "*.js"); do node --check "$f"; done
+
+      - name: Levantar la aplicación con Docker Compose
+        run: |
+          cp .env.example .env
+          docker compose up -d --build
+
+      - name: Comprobar que la API responde
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fs http://localhost:3000/api/v1/health; then break; fi
+            sleep 2
+          done
+          curl -fs http://localhost:3000/api/v1/recipes?limit=1
+          curl -fs -X POST -H "Content-Type: application/json" \
+            -d '{"email":"admin@recetea.dev","password":"Admin1234!"}' \
+            http://localhost:3000/api/v1/auth/login
+
+      - name: Logs de los contenedores
+        if: failure()
+        run: docker compose logs
+
+      - name: Parar los contenedores
+        if: always()
+        run: docker compose down -v
