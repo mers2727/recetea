@@ -1,0 +1,17 @@
+# Dependencias instaladas por npm
+node_modules/
+
+# Variables de entorno (contienen secretos). Sí se versiona .env.example
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
