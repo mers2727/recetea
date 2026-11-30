@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nueva receta · Recetea</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="container page">
+    <h1 id="editor-title">Nueva receta</h1>
+    <p class="muted">Los campos marcados con * son obligatorios.</p>
+
+    <div id="form-message"></div>
+
+    <form class="form-card hidden" id="recipe-form" novalidate>
+      <div class="field">
+        <label for="title">Título *</label>
+        <input type="text" id="title" name="title" minlength="3" maxlength="100" required>
+        <span class="field-error" data-error-for="title"></span>
+      </div>
+
+      <div class="field">
+        <label for="description">Descripción *</label>
+        <textarea id="description" name="description" minlength="10" maxlength="1000" required></textarea>
+        <span class="field-error" data-error-for="description"></span>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="category">Categoría *</label>
+          <select id="category" name="category" required></select>
+          <span class="field-error" data-error-for="category"></span>
+        </div>
+        <div class="field">
+          <label for="difficulty">Dificultad *</label>
+          <select id="difficulty" name="difficulty" required></select>
+          <span class="field-error" data-error-for="difficulty"></span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="prepTime">Tiempo de preparación (minutos) *</label>
+          <input type="number" id="prepTime" name="prepTime" min="1" max="1440" required>
+          <span class="field-error" data-error-for="prepTime"></span>
+        </div>
+        <div class="field">
+          <label for="servings">Raciones *</label>
+          <input type="number" id="servings" name="servings" min="1" max="50" required>
+          <span class="field-error" data-error-for="servings"></span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="tags">Etiquetas <span class="hint">(separadas por comas)</span></label>
+          <input type="text" id="tags" name="tags" placeholder="vegano, rápido, verano">
+          <span class="field-error" data-error-for="tags"></span>
+        </div>
+        <div class="field">
+          <label for="imageUrl">URL de una imagen <span class="hint">(opcional, https://)</span></label>
+          <input type="url" id="imageUrl" name="imageUrl" placeholder="https://...">
+          <span class="field-error" data-error-for="imageUrl"></span>
+        </div>
+      </div>
+
+      <div class="editor-section">
+        <h2>Ingredientes *</h2>
+        <div id="ingredients-list"></div>
+        <span class="field-error" data-error-for="ingredients"></span>
+        <button type="button" class="btn btn-secondary btn-small" id="add-ingredient">+ Añadir ingrediente</button>
+      </div>
+
+      <div class="editor-section">
+        <h2>Pasos *</h2>
+        <div id="steps-list"></div>
+        <span class="field-error" data-error-for="steps"></span>
+        <button type="button" class="btn btn-secondary btn-small" id="add-step">+ Añadir paso</button>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="submit-button">Publicar receta</button>
+        <a href="/" class="btn btn-secondary" id="cancel-link">Cancelar</a>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/editor.js"></script>
+</body>
+</html>
