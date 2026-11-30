@@ -1,0 +1,58 @@
+# ---------------------------------------------------------
+# Recetea con Docker Compose: aplicación + MongoDB
+#   docker compose up -d --build   → levantar
+#   docker compose logs -f app     → ver logs
+#   docker compose down            → parar (los datos se conservan en el volumen)
+#   docker compose down -v         → parar y borrar también los datos
+# Las variables ${...} se leen del fichero .env (copia de .env.example)
+# ---------------------------------------------------------
+
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: recetea-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:-recetea}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-recetea-password}
+    volumes:
+      - mongo-data:/data/db # named volume: los datos sobreviven aunque se borre el contenedor
+    networks:
+      - recetea-net
+    # No se publican puertos: la base de datos solo es accesible desde la red interna
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  app:
+    build: .
+    container_name: recetea-app
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy # espera a que MongoDB esté listo
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      # "mongo" es el nombre del servicio: en la red bridge los contenedores se encuentran por nombre
+      DATABASE_URL: mongodb://${MONGO_USER:-recetea}:${MONGO_PASSWORD:-recetea-password}@mongo:27017/recetea?authSource=admin
+      JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET en el fichero .env}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-2h}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@recetea.dev}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin1234!}
+    ports:
+      - "3000:3000" # HOST:CONTENEDOR
+    networks:
+      - recetea-net
+
+volumes:
+  mongo-data:
+
+networks:
+  recetea-net:
+    driver: bridge
