@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Recetea · Presentación</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #ddd2c4; font-family: "Segoe UI", Arial, sans-serif; color: #2b211a; }
+  .slide {
+    width: 1280px;
+    height: 720px;
+    margin: 0 auto 24px;
+    background: #fbf7f1;
+    position: relative;
+    overflow: hidden;
+    padding: 64px 80px;
+    break-after: page;
+  }
+  @media print { body { background: none; } .slide { margin: 0; } }
+  h1, h2 { font-family: Georgia, "Times New Roman", serif; margin: 0; line-height: 1.15; }
+  h2 { font-size: 44px; margin-bottom: 28px; }
+  h2 small { display: block; font-family: "Segoe UI", Arial, sans-serif; font-size: 16px; letter-spacing: 3px; text-transform: uppercase; color: #c2410c; margin-bottom: 10px; font-weight: 600; }
+  p, li { font-size: 24px; line-height: 1.45; }
+  ul { margin: 0; padding-left: 28px; }
+  li { margin-bottom: 10px; }
+  li::marker { color: #c2410c; }
+  code { font-family: Consolas, monospace; background: #f0e6d8; padding: 1px 6px; border-radius: 4px; font-size: 0.85em; }
+  .footer { position: absolute; left: 80px; right: 80px; bottom: 26px; display: flex; justify-content: space-between; font-size: 14px; color: #8a7a6e; }
+  .accent-bar { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: #c2410c; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .card { background: #fff; border: 1px solid #e6dccd; border-radius: 16px; padding: 22px 26px; }
+  .card h3 { margin: 0 0 8px; font-size: 22px; color: #9a3412; }
+  .card p, .card li { font-size: 19px; margin: 0 0 6px; }
+  .tag { display: inline-block; background: #e9efdf; color: #4d6b2f; font-weight: 600; font-size: 15px; padding: 3px 10px; border-radius: 999px; }
+  table { border-collapse: collapse; width: 100%; font-size: 19px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #e6dccd; }
+  th { color: #75655a; font-size: 15px; text-transform: uppercase; letter-spacing: 1px; }
+  .big { font-size: 30px; }
+  .muted { color: #75655a; }
+  img.shot { border-radius: 12px; border: 1px solid #e6dccd; box-shadow: 0 10px 30px rgba(43,33,26,.15); }
+  .method { display: inline-block; min-width: 72px; text-align: center; font-weight: 700; font-size: 14px; padding: 3px 0; border-radius: 6px; color: #fff; font-family: Consolas, monospace; }
+  .get { background: #3d7fc1; } .post { background: #2f7a3d; } .put { background: #b7791f; } .del { background: #b42318; } .patch { background: #7a5ab8; }
+
+  /* Portada */
+  .cover { background: #2b211a; color: #fbf7f1; display: flex; flex-direction: column; justify-content: center; }
+  .cover h1 { font-size: 120px; color: #fbf7f1; }
+  .cover h1 span { color: #f97316; }
+  .cover .sub { font-size: 30px; color: #e6dccd; margin-top: 10px; }
+  .cover .meta { position: absolute; left: 80px; bottom: 60px; font-size: 18px; color: #bfae9f; line-height: 1.6; }
+  .cover .emoji { position: absolute; right: 90px; top: 150px; font-size: 220px; opacity: .9; }
+  .demo { background: #c2410c; color: #fff; }
+  .demo h2, .demo li, .demo p { color: #fff; }
+  .demo li::marker { color: #fde8dc; }
+  .demo .card { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); }
+  .demo .card h3 { color: #fff; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<!-- 1. Portada -->
+<section class="slide cover">
+  <div class="emoji">🍳</div>
+  <h1>Rece<span>tea</span></h1>
+  <div class="sub">Plataforma web para compartir, buscar y valorar recetas</div>
+  <div class="meta">
+    Programación de Servidores Web · Trabajo en grupo · CUNEF 2026-27<br>
+    Víctor Hernández Enciso · Joaquín Álvarez Julia · Mikel Echarri Richard
+  </div>
+</section>
+
+<!-- 2. Qué es -->
+<section class="slide">
+  <div class="accent-bar"></div>
+  <h2><small>El proyecto</small>¿Qué es Recetea?</h2>
+  <div class="cols">
+    <div>
+      <p class="big">Una comunidad para <strong>publicar, descubrir y valorar recetas</strong> de cocina.</p>
+      <ul>
+        <li>Buscar por texto, categoría, dificultad y tiempo</li>
+        <li>Valorar con estrellas y comentarios</li>
+        <li>Guardar favoritas y ver perfiles</li>
+        <li>Panel de administración</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Tres tipos de usuario</h3>
+      <table>
+        <tr><td><strong>Visitante</strong></td><td>Explora y lee recetas</td></tr>
+        <tr><td><strong>Usuario</strong></td><td>Publica, valora y guarda favoritas</td></tr>
+        <tr><td><strong>Admin</strong></td><td>Modera contenido y gestiona usuarios</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>Recetea</span><span>2</span></div>
+</section>
+
+<!-- 3. Stack -->
+<section class="slide">
+  <div class="accent-bar"></div>
+  <h2><small>Tecnologías</small>Un stack construido con la asignatura</h2>
+  <table>
+    <tr><th>Capa</th><th>Tecnología</th><th>Tema</th></tr>
+    <tr><td>Frontend</td><td>HTML5 · CSS3 (Flexbox, Grid, responsive) · JavaScript · Fetch API</td><td><span class="tag">Tema 2</span></td></tr>
+    <tr><td>Backend</td><td>Node.js · Express 5 · MVC · express-validator · cors · morgan</td><td><span class="tag">Tema 3</span></td></tr>
+    <tr><td>API</td><td>REST versionada <code>/api/v1</code> · OpenAPI 3 · Swagger UI</td><td><span class="tag">Tema 4</span></td></tr>
+    <tr><td>Datos</td><td>MongoDB · Mongoose (ODM) · dotenv</td><td><span class="tag">Tema 5</span></td></tr>
+    <tr><td>Seguridad</td><td>bcrypt · JWT · RBAC + propiedad · helmet</td><td><span class="tag">Tema 6</span></td></tr>
+    <tr><td>Despliegue</td><td>Docker · Docker Compose · GitHub Actions</td><td><span class="tag">Tema 7</span></td></tr>
+    <tr><td>Equipo</td><td>Git · GitHub · Gitflow · Pull Requests</td><td><span class="tag">Tema 1</span></td></tr>
+  </table>
+  <div class="footer"><span>Recetea</span><span>3</span></div>
+</section>
+
+<!-- 4. Arquitectura -->
+<section class="slide">
+  <div class="accent-bar"></div>
+  <h2><small>Arquitectura</small>Cliente-servidor desacoplado</h2>
+  <svg viewBox="0 0 700 260" width="1000" style="display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg">
+    <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5a4a3f"/></marker></defs>
+    <rect x="10" y="60" width="160" height="140" rx="10" fill="#fdf3ea" stroke="#c2410c" stroke-width="1.5"/>
+    <text x="90" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#2b211a">Navegador</text>
+    <text x="90" y="112" text-anchor="middle" font-size="11.5" fill="#5a4a3f">HTML + CSS</text>
+    <text x="90" y="130" text-anchor="middle" font-size="11.5" fill="#5a4a3f">JavaScript + Fetch</text>
+    <text x="90" y="148" text-anchor="middle" font-size="11.5" fill="#5a4a3f">token en localStorage</text>
+    <rect x="230" y="20" width="460" height="225" rx="12" fill="none" stroke="#7aa0c8" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="245" y="40" font-size="11" fill="#3d6b99" font-weight="700">Docker Compose · red bridge</text>
+    <rect x="250" y="55" width="235" height="175" rx="10" fill="#fff" stroke="#2b211a" stroke-width="1.5"/>
+    <text x="367" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#2b211a">app · Node.js + Express</text>
+    <rect x="262" y="92" width="211" height="30" rx="6" fill="#f4ede3"/>
+    <text x="367" y="112" text-anchor="middle" font-size="11" fill="#2b211a">express.static → frontend</text>
+    <rect x="262" y="128" width="211" height="30" rx="6" fill="#f4ede3"/>
+    <text x="367" y="148" text-anchor="middle" font-size="11" fill="#2b211a">API REST /api/v1</text>
+    <rect x="262" y="164" width="211" height="30" rx="6" fill="#f4ede3"/>
+    <text x="367" y="184" text-anchor="middle" font-size="11" fill="#2b211a">Swagger UI /api-docs</text>
+    <text x="367" y="218" text-anchor="middle" font-size="10" fill="#75655a">puerto 3000</text>
+    <rect x="540" y="85" width="135" height="110" rx="10" fill="#e9efdf" stroke="#4d6b2f" stroke-width="1.5"/>
+    <text x="607" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#2b211a">MongoDB 7</text>
+    <text x="607" y="134" text-anchor="middle" font-size="11" fill="#4d6b2f">users · recipes</text>
+    <text x="607" y="150" text-anchor="middle" font-size="11" fill="#4d6b2f">reviews</text>
+    <text x="607" y="178" text-anchor="middle" font-size="10" fill="#75655a">volumen mongo-data</text>
+    <line x1="170" y1="110" x2="248" y2="110" stroke="#5a4a3f" stroke-width="1.5" marker-end="url(#arr)"/>
+    <text x="209" y="102" text-anchor="middle" font-size="10" fill="#5a4a3f">HTTP</text>
+    <line x1="248" y1="150" x2="172" y2="150" stroke="#5a4a3f" stroke-width="1.5" marker-end="url(#arr)"/>
+    <text x="209" y="167" text-anchor="middle" font-size="10" fill="#5a4a3f">JSON</text>
+    <line x1="485" y1="140" x2="538" y2="140" stroke="#5a4a3f" stroke-width="1.5" marker-end="url(#arr)"/>
+    <text x="511" y="132" text-anchor="middle" font-size="9" fill="#5a4a3f">Mongoose</text>
+  </svg>
+  <p class="muted" style="text-align:center;font-size:20px;margin-top:10px">El servidor sirve el frontend estático y una API REST stateless en JSON. El navegador pide los datos con <code>fetch</code> (AJAX).</p>
+  <div class="footer"><span>Recetea</span><span>4</span></div>
+</section>
+
+<!-- 5. MVC -->
+<section class="slide">
+  <div class="accent-bar"></div>
+  <h2><small>Backend</small>Express organizado en MVC</h2>
+  <div class="cols">
+    <div class="card" style="font-family:Consolas,monospace;font-size:18px;line-height:1.7">
+      src/<br>
+      ├── <strong>models/</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="muted">User · Recipe · Review</span><br>
+      ├── <strong>controllers/</strong> <span class="muted">lógica de endpoints</span><br>
+      ├── <strong>routes/</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="muted">express.Router</span><br>
+      ├── middlewares/ <span class="muted">auth · errores</span><br>
+      ├── validators/ &nbsp;<span class="muted">express-validator</span><br>
+      ├── services/ &nbsp;&nbsp;&nbsp;<span class="muted">media · cascadas</span><br>
+      └── docs/openapi.yaml<br>
+      public/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="muted">← la Vista</span>
+    </div>
+    <div>
+      <p style="font-size:21px;margin-top:0">Cada petición pasa por una cadena de middlewares:</p>
+      <p style="font-family:Consolas,monospace;font-size:18px;background:#2b211a;color:#fbf7f1;padding:16px 20px;border-radius:12px;line-height:1.7">
+        helmet → cors → morgan → express.json<br>→ router → <span style="color:#a3d977">authenticate</span><br>→ <span style="color:#a3d977">authorize</span> → <span style="color:#a3d977">validate</span><br>→ <span style="color:#f9b27a">controlador</span> → res.json()<br>
+        <span style="color:#f28b82">next(error) → errorHandler</span>
+      </p>
+    </div>
+  </div>
+  <div class="footer"><span>Recetea</span><span>5</span></div>
+</section>
+
+<!-- 6. API -->
+<section class="slide">
+  <div class="accent-bar"></div>
+  <h2><small>API REST</small>24 endpoints documentados con OpenAPI</h2>
+  <div class="cols" style="grid-template-columns: 1.1fr 1fr">
+    <div>
+      <table style="font-size:17px">
+        <tr><td><span class="method get">GET</span></td><td><code>/recipes?q=&amp;category=&amp;sort=&amp;page=</code></td></tr>
+        <tr><td><span class="method post">POST</span></td><td><code>/auth/login</code> → token JWT</td></tr>
+        <tr><td><span class="method post">POST</span></td><td><code>/recipes</code> · <code>/recipes/:id/reviews</code></td></tr>
+        <tr><td><span class="method put">PUT</span></td><td><code>/recipes/:id</code> (autor o admin)</td></tr>
+        <tr><td><span class="method patch">PATCH</span></td><td><code>/admin/users/:id/role</code></td></tr>
+        <tr><td><span class="method del">DELETE</span></td><td><code>/recipes/:id</code> · <code>/users/me</code></td></tr>
+      </table>
+      <ul style="margin-top:18px">
+        <li style="font-size:19px">Recursos en plural, anidados y <strong>versionados</strong></li>
+        <li style="font-size:19px"><code>{ data }</code> · <code>{ error: { code, message, details } }</code></li>
+        <li style="font-size:19px">Códigos 200 · 201 · 204 · 400 · 401 · 403 · 404 · 409</li>
+      </ul>
+    </div>
+    <img class="shot" src="../informe/img/swagger.png" alt="Swagger UI" style="width:100%">
+  </div>
+  <div class="footer"><span>Recetea</span><span>6</span></div>
+</section>
+
+<!-- 7. Base de datos -->
+<section class="slide">
+  <div class="accent-bar"></div>
+  <h2><small>Persistencia</small>MongoDB + Mongoose</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>Una receta es un <strong>documento</strong> con sus listas de ingredientes, pasos y etiquetas</li>
+        <li>Relaciones por <strong>referencia</strong> (ObjectId) y <code>populate</code></li>
+        <li>Favoritos: relación <strong>N:M</strong> con un array en el usuario</li>
+        <li><code>ratingAvg</code> y <code>ratingCount</code> se recalculan en cada valoración</li>
+        <li>Borrados en <strong>cascada</strong> desde la aplicación</li>
+      </ul>
+    </div>
+    <div class="card" style="font-size:18px;line-height:1.8">
+      <h3>users</h3>
+      name · email (único) · password (bcrypt) · role · bio · <span style="color:#c2410c">favorites[]</span>
+      <h3 style="margin-top:14px">recipes</h3>
+      title · description · ingredients[] · steps[] · prepTime · servings · difficulty · category · tags[] · <span style="color:#c2410c">author</span> · ratingAvg · ratingCount
+      <h3 style="margin-top:14px">reviews</h3>
+      <span style="color:#c2410c">recipe</span> · <span style="color:#c2410c">user</span> · rating (1-5) · comment
+    </div>
+  </div>
+  <div class="footer"><span>Recetea</span><span>7</span></div>
+</section>
+
+<!-- 8. Seguridad 1 -->
+<section class="slide">
+  <div class="accent-bar"></div>
+  <h2><small>Seguridad · 1</small>Autenticación y autorización</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>🔑 Autenticación</h3>
+      <ul>
+        <li>Contraseñas con <strong>bcrypt</strong> (12 rondas + salt)</li>
+        <li><strong>JWT</strong> firmado, caduca en 2 h</li>
+        <li>Cabecera <code>Authorization: Bearer</code> → sin riesgo de CSRF</li>
+        <li>En cada petición se comprueba que el usuario sigue existiendo (roles y bajas con efecto inmediato)</li>
+        <li>Mensaje de login genérico</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🛡️ Autorización</h3>
+      <ul>
+        <li><strong>RBAC:</strong> <code>authorize("admin")</code> en todo <code>/admin</code></li>
+        <li><strong>Propiedad:</strong> solo el autor o un admin editan o borran</li>
+        <li>Reglas de negocio: no valorar lo propio ni dos veces</li>
+        <li>Un admin no puede quitarse el rol ni borrarse a sí mismo</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>Recetea</span><span>8</span></div>
+</section>
+
+<!-- 9. Seguridad 2 -->
+<section class="slide">
+  <div class="accent-bar"></div>
+  <h2><small>Seguridad · 2</small>Prevención de ataques</h2>
+  <table>
+    <tr><th>Amenaza</th><th>Medida</th></tr>
+    <tr><td><strong>XSS</strong></td><td>Escapado de todo el texto de usuario y CSP de helmet (<code>script-src 'self'</code>)</td></tr>
+    <tr><td><strong>Inyección NoSQL</strong></td><td>express-validator exige tipos: <code>{"$ne": null}</code> → 400</td></tr>
+    <tr><td><strong>Asignación masiva</strong></td><td>Solo se copian los campos permitidos (no se puede enviar <code>role: "admin"</code>)</td></tr>
+    <tr><td><strong>Clickjacking</strong></td><td><code>X-Frame-Options</code> y <code>frame-ancestors</code></td></tr>
+    <tr><td><strong>Fuga de información</strong></td><td>Errores sin trazas, sin <code>X-Powered-By</code>, contraseña nunca en la respuesta</td></tr>
+    <tr><td><strong>Secretos</strong></td><td><code>.env</code> fuera de Git y Docker; contenedor sin root; MongoDB sin puerto público</td></tr>
+  </table>
+  <div class="footer"><span>Recetea</span><span>9</span></div>
+</section>
+
+<!-- 10. Despliegue -->
+<section class="slide">
+  <div class="accent-bar"></div>
+  <h2><small>Despliegue</small>Docker Compose: un comando</h2>
+  <div class="cols">
+    <div>
+      <p style="font-family:Consolas,monospace;font-size:22px;background:#2b211a;color:#fbf7f1;padding:18px 22px;border-radius:12px">
+        $ cp .env.example .env<br>$ docker compose up -d --build
+      </p>
+      <ul>
+        <li><strong>app</strong>: imagen <code>node:24-slim</code>, <code>npm ci</code>, <code>USER node</code>, HEALTHCHECK</li>
+        <li><strong>mongo</strong>: <code>mongo:7.0</code> con volumen persistente</li>
+        <li>Red <strong>bridge</strong> privada; la app arranca cuando Mongo está sano</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>⚙️ GitHub Actions</h3>
+      <p>En cada push o PR a <code>main</code> y <code>develop</code>:</p>
+      <ul>
+        <li><code>npm ci</code> y comprobación de sintaxis</li>
+        <li><code>docker compose up --build</code></li>
+        <li>cURL a <code>/health</code>, a <code>/recipes</code> y al login</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>Recetea</span><span>10</span></div>
+</section>
+
+<!-- 11. Equipo -->
+<section class="slide">
+  <div class="accent-bar"></div>
+  <h2><small>Trabajo en equipo</small>Git, GitHub y Gitflow</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li><code>main</code> estable · <code>develop</code> integración · <code>feature/*</code></li>
+        <li>Pull Requests revisadas por un compañero</li>
+        <li>Commits pequeños: <code>feat:</code> <code>fix:</code> <code>docs:</code></li>
+        <li>Issues asignadas en GitHub</li>
+        <li>CI obligatoria antes de fusionar</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Reparto</h3>
+      <table style="font-size:18px">
+        <tr><td><strong>Víctor Hernández Enciso</strong></td><td>Autenticación, seguridad y API de administración</td></tr>
+        <tr><td><strong>Joaquín Álvarez Julia</strong></td><td>Frontend: HTML, CSS y JavaScript</td></tr>
+        <tr><td><strong>Mikel Echarri Richard</strong></td><td>Modelos, recetas y valoraciones, Docker y documentación</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>Recetea</span><span>11</span></div>
+</section>
+
+<!-- 12. Demo -->
+<section class="slide demo">
+  <h2><small style="color:#fde8dc">Demostración en vivo</small>Vamos a verlo funcionando</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Como visitante y como usuario</h3>
+      <ul>
+        <li>Buscar «huevo» y filtrar postres</li>
+        <li>Registro con validación</li>
+        <li>Publicar una receta</li>
+        <li>Valorar y guardar en favoritas</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Seguridad y administración</h3>
+      <ul>
+        <li>Editar la receta de otro → 403</li>
+        <li>Panel admin: estadísticas y roles</li>
+        <li>Swagger UI con token</li>
+        <li>Vista móvil</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top:26px;font-size:20px">http://localhost:3000 · admin@recetea.dev · lucia@recetea.dev</p>
+</section>
+
+<!-- 13. Conclusiones -->
+<section class="slide">
+  <div class="accent-bar"></div>
+  <h2><small>Cierre</small>Conclusiones y próximos pasos</h2>
+  <div class="cols">
+    <div>
+      <h3 style="font-size:24px;color:#9a3412;margin:0 0 10px">Aprendizajes</h3>
+      <ul>
+        <li>Separar capas facilita entender y repartir el código</li>
+        <li>Diseñar la API primero permite trabajar en paralelo</li>
+        <li>La seguridad es transversal: validar, autorizar y escapar</li>
+        <li>Docker elimina el «en mi máquina funciona»</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="font-size:24px;color:#9a3412;margin:0 0 10px">Mejoras futuras</h3>
+      <ul>
+        <li>Rate limiting y refresh tokens</li>
+        <li>HTTPS con NGINX y Let's Encrypt</li>
+        <li>Subida de imágenes</li>
+        <li>Tests automatizados en la CI</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>Recetea</span><span>13</span></div>
+</section>
+
+<!-- 14. Preguntas -->
+<section class="slide cover">
+  <div class="emoji">🍰</div>
+  <h1 style="font-size:96px">¡Gracias!</h1>
+  <div class="sub">¿Preguntas?</div>
+  <div class="meta">github.com/mers2727/recetea · /api-docs</div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Recetea · Informe técnico</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm 18mm 20mm 18mm;
+    @bottom-right {
+      content: counter(page);
+      font-family: Arial, sans-serif;
+      font-size: 9pt;
+      color: #8a7a6e;
+    }
+    @bottom-left {
+      content: "Recetea · Informe técnico";
+      font-family: Arial, sans-serif;
+      font-size: 9pt;
+      color: #8a7a6e;
+    }
+  }
+  @page :first {
+    @bottom-right { content: none; }
+    @bottom-left { content: none; }
+  }
+
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    color: #2b211a;
+    margin: 0;
+  }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: #2b211a; line-height: 1.2; }
+  h2 {
+    font-size: 19pt;
+    margin: 0 0 10pt;
+    padding-bottom: 6pt;
+    border-bottom: 2px solid #c2410c;
+    break-before: page;
+  }
+  h3 { font-size: 13pt; margin: 16pt 0 6pt; color: #9a3412; }
+  h4 { font-size: 11pt; margin: 12pt 0 4pt; }
+  p { margin: 0 0 7pt; text-align: justify; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 2pt; }
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9pt;
+    background: #f4ede3;
+    padding: 0 3px;
+    border-radius: 3px;
+  }
+  pre {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.4;
+    background: #2b211a;
+    color: #fbf7f1;
+    padding: 8pt 10pt;
+    border-radius: 6px;
+    white-space: pre-wrap;
+    break-inside: avoid;
+  }
+  pre code { background: none; padding: 0; color: inherit; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9.5pt; break-inside: avoid; }
+  th, td { border: 1px solid #e3d8c8; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #f4ede3; font-weight: 600; }
+  figure { margin: 10pt 0 12pt; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; border: 1px solid #e3d8c8; border-radius: 6px; }
+  figcaption { font-size: 9pt; color: #75655a; margin-top: 4pt; font-style: italic; }
+  .two-col { display: flex; gap: 12pt; align-items: flex-start; }
+  .two-col figure { flex: 1; }
+  .note {
+    background: #fdf3ea;
+    border-left: 4px solid #c2410c;
+    padding: 6pt 10pt;
+    margin: 8pt 0;
+    font-size: 9.5pt;
+    break-inside: avoid;
+  }
+  .ok { color: #2f7a3d; font-weight: 700; }
+
+  /* Portada */
+  .cover {
+    height: 250mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cover-top { padding-top: 30mm; }
+  .cover .subject { font-size: 11pt; letter-spacing: 2px; text-transform: uppercase; color: #9a3412; margin-bottom: 8pt; }
+  .cover h1 { font-size: 46pt; margin: 0; }
+  .cover h1 span { color: #c2410c; }
+  .cover .tagline { font-size: 15pt; color: #5a4a3f; margin-top: 6pt; }
+  .cover .doc-type {
+    display: inline-block;
+    margin-top: 24pt;
+    font-size: 13pt;
+    background: #c2410c;
+    color: #fff;
+    padding: 6pt 14pt;
+    border-radius: 6px;
+  }
+  .cover table { width: 70%; font-size: 10.5pt; }
+  .cover td { border: none; border-bottom: 1px solid #e3d8c8; padding: 5pt 0; }
+  .cover td:first-child { color: #75655a; width: 35%; }
+
+  /* Índice */
+  .toc { break-before: page; }
+  .toc h2 { break-before: avoid; }
+  .toc ol { list-style: none; padding: 0; font-size: 11pt; }
+  .toc li { padding: 4pt 0; border-bottom: 1px dotted #d9cdbd; }
+  .toc ol ol { padding-left: 16pt; font-size: 10pt; color: #5a4a3f; }
+  .toc ol ol li { border: none; padding: 1pt 0; }
+
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<!-- ======================= PORTADA ======================= -->
+<section class="cover">
+  <div class="cover-top">
+    <div class="subject">Programación de Servidores Web · Trabajo en grupo</div>
+    <h1>Rece<span>tea</span></h1>
+    <div class="tagline">Plataforma web para compartir, buscar y valorar recetas de cocina</div>
+    <div class="doc-type">Informe técnico</div>
+  </div>
+  <table>
+    <tr><td>Asignatura</td><td>Programación de Servidores Web (G174)</td></tr>
+    <tr><td>Grado</td><td>Ingeniería Informática · CUNEF Universidad</td></tr>
+    <tr><td>Curso</td><td>2026-27</td></tr>
+    <tr><td>Profesor</td><td>Jaime Elguero Tejera</td></tr>
+    <tr><td>Integrantes</td><td>Víctor Hernández Enciso<br>Joaquín Álvarez Julia<br>Mikel Echarri Richard</td></tr>
+    <tr><td>Repositorio</td><td>https://github.com/mers2727/recetea</td></tr>
+    <tr><td>Fecha</td><td>Diciembre de 2026</td></tr>
+  </table>
+</section>
+
+<!-- ======================= ÍNDICE ======================= -->
+<section class="toc">
+  <h2>Índice</h2>
+  <ol>
+    <li>1. Introducción</li>
+    <li>2. Descripción del sistema
+      <ol><li>2.1 Actores y roles · 2.2 Funcionalidades · 2.3 Interfaz de usuario</li></ol></li>
+    <li>3. Arquitectura
+      <ol><li>3.1 Visión general · 3.2 Patrón MVC · 3.3 Ciclo de una petición · 3.4 Diseño de la API REST · 3.5 Frontend</li></ol></li>
+    <li>4. Base de datos
+      <ol><li>4.1 Elección de MongoDB · 4.2 Modelo de datos · 4.3 Relaciones e integridad · 4.4 Consultas</li></ol></li>
+    <li>5. Medidas de seguridad
+      <ol><li>5.1 Contraseñas · 5.2 Autenticación · 5.3 Autorización · 5.4 Prevención de ataques · 5.5 Configuración segura · 5.6 Limitaciones</li></ol></li>
+    <li>6. Despliegue con contenedores
+      <ol><li>6.1 Entornos · 6.2 Dockerfile · 6.3 Docker Compose · 6.4 Integración continua</li></ol></li>
+    <li>7. Trabajo en equipo</li>
+    <li>8. Pruebas realizadas</li>
+    <li>9. Conclusiones y trabajo futuro</li>
+  </ol>
+</section>
+
+<!-- ======================= 1. INTRODUCCIÓN ======================= -->
+<h2>1. Introducción</h2>
+
+<p><strong>Recetea</strong> es una aplicación web completa en la que cualquier persona puede descubrir recetas de cocina y en la que los usuarios registrados pueden publicar las suyas, valorarlas y guardarlas como favoritas. La temática corresponde al ejemplo de la asignatura <em>“Plataforma para compartir recetas”</em>, ampliada con un sistema de valoraciones y un panel de administración.</p>
+
+<p>El objetivo del trabajo es integrar en un único proyecto los contenidos de la asignatura:</p>
+<ul>
+  <li><strong>Frontend</strong> con HTML, CSS y JavaScript que consume la API mediante <em>Fetch API</em> (Temas 2 y 3).</li>
+  <li><strong>Backend</strong> con Node.js y Express organizado según el patrón <strong>MVC</strong> (Tema 3).</li>
+  <li>Una <strong>API RESTful</strong> versionada y documentada con <strong>OpenAPI/Swagger</strong> (Tema 4).</li>
+  <li><strong>Persistencia</strong> en MongoDB mediante el ODM <strong>Mongoose</strong> (Tema 5).</li>
+  <li><strong>Autenticación, autorización</strong> y medidas de seguridad web (Tema 6).</li>
+  <li><strong>Despliegue</strong> con Docker y Docker Compose (Tema 7).</li>
+  <li><strong>Trabajo en equipo</strong> con Git, GitHub y Gitflow (Tema 1).</li>
+</ul>
+
+<p>Este informe describe el sistema, su arquitectura, el diseño de la base de datos, las medidas de seguridad aplicadas, el proceso de despliegue y las conclusiones del trabajo. Las instrucciones de instalación y el detalle de cada endpoint están en el <code>README.md</code> y en <code>docs/API.md</code> del repositorio.</p>
+
+<h3>Tecnologías utilizadas</h3>
+<table>
+  <tr><th>Capa</th><th>Tecnología</th><th>Uso en el proyecto</th></tr>
+  <tr><td>Frontend</td><td>HTML5, CSS3, JavaScript</td><td>Páginas estáticas, diseño responsive con Flexbox, Grid y media queries, lógica con DOM, eventos y Fetch</td></tr>
+  <tr><td>Servidor</td><td>Node.js 24 + Express 5</td><td>Servidor HTTP, rutas, middlewares y ficheros estáticos</td></tr>
+  <tr><td>Validación</td><td>express-validator</td><td>Validación y saneado de body, query y parámetros</td></tr>
+  <tr><td>Base de datos</td><td>MongoDB 7 + Mongoose 8</td><td>Esquemas, modelos, referencias y <code>populate</code></td></tr>
+  <tr><td>Seguridad</td><td>bcrypt, jsonwebtoken, helmet, cors</td><td>Hash de contraseñas, tokens JWT, cabeceras HTTP y control de orígenes</td></tr>
+  <tr><td>Documentación</td><td>OpenAPI 3, swagger-ui-express, yamljs</td><td>Especificación de la API y documentación interactiva en <code>/api-docs</code></td></tr>
+  <tr><td>Utilidades</td><td>dotenv, morgan</td><td>Variables de entorno y logs de peticiones</td></tr>
+  <tr><td>Despliegue</td><td>Docker, Docker Compose, GitHub Actions</td><td>Contenedores de la aplicación y de MongoDB e integración continua</td></tr>
+</table>
+
+<!-- ======================= 2. DESCRIPCIÓN ======================= -->
+<h2>2. Descripción del sistema</h2>
+
+<h3>2.1 Actores y roles</h3>
+<p>La aplicación distingue tres tipos de actores. Los dos últimos se corresponden con los roles almacenados en la base de datos (<code>user</code> y <code>admin</code>).</p>
+<table>
+  <tr><th>Acción</th><th>Visitante</th><th>Usuario registrado</th><th>Administrador</th></tr>
+  <tr><td>Explorar, buscar y ver recetas, valoraciones y perfiles</td><td>✔</td><td>✔</td><td>✔</td></tr>
+  <tr><td>Registrarse e iniciar sesión</td><td>✔</td><td>—</td><td>—</td></tr>
+  <tr><td>Publicar recetas</td><td>—</td><td>✔</td><td>✔</td></tr>
+  <tr><td>Editar o borrar una receta</td><td>—</td><td>Solo las suyas</td><td>Cualquiera</td></tr>
+  <tr><td>Valorar recetas</td><td>—</td><td>Una vez por receta y nunca la propia</td><td>Igual que un usuario</td></tr>
+  <tr><td>Borrar una valoración</td><td>—</td><td>Solo las suyas</td><td>Cualquiera</td></tr>
+  <tr><td>Favoritos, editar perfil, cambiar contraseña, borrar la cuenta</td><td>—</td><td>✔</td><td>✔</td></tr>
+  <tr><td>Panel de administración: estadísticas, roles y borrado de usuarios</td><td>—</td><td>—</td><td>✔</td></tr>
+</table>
+
+<h3>2.2 Funcionalidades</h3>
+<ul>
+  <li><strong>Exploración:</strong> listado paginado de recetas con buscador de texto (título, etiquetas e ingredientes), filtros por categoría, dificultad y tiempo máximo, accesos rápidos por categoría y ordenación (recientes, mejor valoradas y más rápidas).</li>
+  <li><strong>Detalle de receta:</strong> descripción, tiempo, raciones, dificultad, etiquetas, ingredientes con casillas para marcarlos mientras se cocina, pasos numerados y valoraciones.</li>
+  <li><strong>Gestión de recetas:</strong> formulario de creación y edición con listas dinámicas de ingredientes y pasos y validación en cliente y servidor.</li>
+  <li><strong>Valoraciones:</strong> puntuación de 1 a 5 estrellas con comentario opcional. La media y el número de valoraciones de cada receta se recalculan automáticamente.</li>
+  <li><strong>Favoritos</strong> y <strong>perfil</strong> con estadísticas: recetas publicadas, nota media y valoraciones recibidas.</li>
+  <li><strong>Cuenta:</strong> edición de nombre y biografía, cambio de contraseña y eliminación de la cuenta con todo su contenido (derecho de supresión).</li>
+  <li><strong>Administración:</strong> totales de la plataforma, recetas por categoría, recetas mejor valoradas y gestión de usuarios (búsqueda, cambio de rol y borrado).</li>
+</ul>
+
+<h3>2.3 Interfaz de usuario</h3>
+<figure>
+  <img src="img/inicio.png" alt="Página de inicio">
+  <figcaption>Figura 1. Página de inicio: buscador, filtros, categorías y tarjetas de recetas.</figcaption>
+</figure>
+<figure>
+  <img src="img/receta.png" alt="Detalle de receta">
+  <figcaption>Figura 2. Detalle de una receta con ingredientes, pasos y valoraciones.</figcaption>
+</figure>
+<div class="two-col">
+  <figure>
+    <img src="img/editor.png" alt="Editor de recetas">
+    <figcaption>Figura 3. Formulario para publicar una receta.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/registro-errores.png" alt="Validación en el registro">
+    <figcaption>Figura 4. Mensajes de validación junto a cada campo.</figcaption>
+  </figure>
+</div>
+<figure>
+  <img src="img/admin.png" alt="Panel de administración">
+  <figcaption>Figura 5. Panel de administración: estadísticas y gestión de usuarios.</figcaption>
+</figure>
+<div class="two-col">
+  <figure>
+    <img src="img/movil-inicio.png" alt="Inicio en móvil" style="max-width: 62%;">
+    <figcaption>Figura 6. Inicio en un móvil (390 px).</figcaption>
+  </figure>
+  <figure>
+    <img src="img/movil-receta.png" alt="Receta en móvil" style="max-width: 62%;">
+    <figcaption>Figura 7. Detalle de receta en móvil.</figcaption>
+  </figure>
+</div>
+
+<!-- ======================= 3. ARQUITECTURA ======================= -->
+<h2>3. Arquitectura</h2>
+
+<h3>3.1 Visión general</h3>
+<p>Recetea sigue una arquitectura <strong>cliente-servidor desacoplada</strong>. Un mismo servidor Express sirve dos cosas: el <strong>frontend estático</strong> (HTML, CSS y JavaScript de la carpeta <code>public</code>) mediante <code>express.static</code>, y una <strong>API REST</strong> bajo <code>/api/v1</code> que devuelve JSON. El navegador carga las páginas y, desde JavaScript, pide los datos a la API con <code>fetch</code> (AJAX), sin recargar la página. La API es <em>stateless</em>: cada petición lleva el token JWT con toda la información necesaria para identificar al usuario.</p>
+
+<figure>
+<svg viewBox="0 0 700 260" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5a4a3f"/></marker>
+  </defs>
+  <!-- Cliente -->
+  <rect x="10" y="60" width="160" height="140" rx="10" fill="#fdf3ea" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="90" y="85" text-anchor="middle" font-size="14" font-weight="700" fill="#2b211a">Navegador</text>
+  <text x="90" y="108" text-anchor="middle" font-size="11" fill="#5a4a3f">HTML + CSS</text>
+  <text x="90" y="125" text-anchor="middle" font-size="11" fill="#5a4a3f">JavaScript (DOM, eventos)</text>
+  <text x="90" y="142" text-anchor="middle" font-size="11" fill="#5a4a3f">Fetch API</text>
+  <text x="90" y="159" text-anchor="middle" font-size="11" fill="#5a4a3f">localStorage (token)</text>
+  <!-- Docker boundary -->
+  <rect x="230" y="20" width="460" height="225" rx="12" fill="none" stroke="#7aa0c8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="245" y="40" font-size="11" fill="#3d6b99" font-weight="700">Docker Compose · red bridge "recetea-net"</text>
+  <!-- App container -->
+  <rect x="250" y="55" width="235" height="175" rx="10" fill="#ffffff" stroke="#2b211a" stroke-width="1.5"/>
+  <text x="367" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#2b211a">Contenedor app (Node.js + Express)</text>
+  <rect x="262" y="92" width="211" height="30" rx="6" fill="#f4ede3"/>
+  <text x="367" y="112" text-anchor="middle" font-size="11" fill="#2b211a">express.static → /public (frontend)</text>
+  <rect x="262" y="128" width="211" height="30" rx="6" fill="#f4ede3"/>
+  <text x="367" y="148" text-anchor="middle" font-size="11" fill="#2b211a">API REST /api/v1 (rutas → controladores)</text>
+  <rect x="262" y="164" width="211" height="30" rx="6" fill="#f4ede3"/>
+  <text x="367" y="184" text-anchor="middle" font-size="11" fill="#2b211a">Swagger UI /api-docs</text>
+  <text x="367" y="218" text-anchor="middle" font-size="10" fill="#75655a">puerto 3000 publicado en el host</text>
+  <!-- DB container -->
+  <rect x="540" y="85" width="135" height="110" rx="10" fill="#e9efdf" stroke="#4d6b2f" stroke-width="1.5"/>
+  <text x="607" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#2b211a">MongoDB 7</text>
+  <text x="607" y="132" text-anchor="middle" font-size="11" fill="#4d6b2f">users</text>
+  <text x="607" y="148" text-anchor="middle" font-size="11" fill="#4d6b2f">recipes</text>
+  <text x="607" y="164" text-anchor="middle" font-size="11" fill="#4d6b2f">reviews</text>
+  <text x="607" y="184" text-anchor="middle" font-size="10" fill="#75655a">volumen mongo-data</text>
+  <!-- Arrows -->
+  <line x1="170" y1="110" x2="248" y2="110" stroke="#5a4a3f" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="209" y="102" text-anchor="middle" font-size="10" fill="#5a4a3f">HTTP</text>
+  <line x1="248" y1="150" x2="172" y2="150" stroke="#5a4a3f" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="209" y="167" text-anchor="middle" font-size="10" fill="#5a4a3f">JSON</text>
+  <line x1="485" y1="140" x2="538" y2="140" stroke="#5a4a3f" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="511" y="132" text-anchor="middle" font-size="9" fill="#5a4a3f">Mongoose</text>
+</svg>
+<figcaption>Figura 8. Arquitectura general del sistema.</figcaption>
+</figure>
+
+<h3>3.2 Patrón Modelo-Vista-Controlador</h3>
+<p>El backend separa responsabilidades siguiendo MVC, tal y como se vio en el Tema 3 para APIs RESTful. Como el frontend está separado, la <em>vista</em> es la carpeta <code>public</code> y el backend responde siempre en JSON.</p>
+<table>
+  <tr><th>Capa</th><th>Carpeta</th><th>Responsabilidad</th></tr>
+  <tr><td>Modelo</td><td><code>src/models</code></td><td>Esquemas de Mongoose (<code>User</code>, <code>Recipe</code>, <code>Review</code>) con tipos, validaciones y referencias</td></tr>
+  <tr><td>Vista</td><td><code>public</code></td><td>Páginas HTML, estilos y scripts que muestran los datos y consumen la API</td></tr>
+  <tr><td>Controlador</td><td><code>src/controllers</code></td><td>Lógica de cada endpoint: lee la petición, usa los modelos y construye la respuesta</td></tr>
+  <tr><td>Rutas</td><td><code>src/routes</code></td><td><code>express.Router</code>: asocia cada URL y método HTTP con sus middlewares y su controlador</td></tr>
+  <tr><td>Middlewares</td><td><code>src/middlewares</code></td><td>Autenticación, autorización por rol, validación y gestión centralizada de errores</td></tr>
+  <tr><td>Validadores</td><td><code>src/validators</code></td><td>Reglas de <code>express-validator</code> de cada recurso</td></tr>
+  <tr><td>Servicios</td><td><code>src/services</code></td><td>Lógica de negocio compartida: recálculo de la media y borrados en cascada</td></tr>
+  <tr><td>Configuración</td><td><code>src/config</code></td><td>Lectura del <code>.env</code> con dotenv y conexión a MongoDB</td></tr>
+</table>
+
+<h3>3.3 Ciclo de una petición</h3>
+<p>Cada petición atraviesa una cadena de middlewares antes de llegar al controlador. Si algo falla, se llama a <code>next(error)</code> y el error llega al middleware de errores, que responde con un formato homogéneo.</p>
+<figure>
+<svg viewBox="0 0 700 150" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5a4a3f"/></marker></defs>
+  <g font-size="10.5" text-anchor="middle">
+    <rect x="5" y="20" width="78" height="44" rx="7" fill="#fdf3ea" stroke="#c2410c"/><text x="44" y="39">helmet</text><text x="44" y="54" font-size="9" fill="#75655a">cabeceras</text>
+    <rect x="93" y="20" width="78" height="44" rx="7" fill="#fdf3ea" stroke="#c2410c"/><text x="132" y="39">cors</text><text x="132" y="54" font-size="9" fill="#75655a">orígenes</text>
+    <rect x="181" y="20" width="78" height="44" rx="7" fill="#fdf3ea" stroke="#c2410c"/><text x="220" y="39">morgan</text><text x="220" y="54" font-size="9" fill="#75655a">logs</text>
+    <rect x="269" y="20" width="78" height="44" rx="7" fill="#fdf3ea" stroke="#c2410c"/><text x="308" y="39">express.json</text><text x="308" y="54" font-size="9" fill="#75655a">máx. 100 kb</text>
+    <rect x="357" y="20" width="78" height="44" rx="7" fill="#f4ede3" stroke="#2b211a"/><text x="396" y="39">Router</text><text x="396" y="54" font-size="9" fill="#75655a">/api/v1/...</text>
+    <rect x="445" y="20" width="78" height="44" rx="7" fill="#e9efdf" stroke="#4d6b2f"/><text x="484" y="39">authenticate</text><text x="484" y="54" font-size="9" fill="#75655a">JWT</text>
+    <rect x="533" y="20" width="78" height="44" rx="7" fill="#e9efdf" stroke="#4d6b2f"/><text x="572" y="39">authorize</text><text x="572" y="54" font-size="9" fill="#75655a">rol</text>
+    <rect x="621" y="20" width="74" height="44" rx="7" fill="#e9efdf" stroke="#4d6b2f"/><text x="658" y="39">validate</text><text x="658" y="54" font-size="9" fill="#75655a">datos</text>
+    <rect x="445" y="95" width="120" height="44" rx="7" fill="#ffffff" stroke="#2b211a" stroke-width="1.5"/><text x="505" y="114" font-weight="700">Controlador</text><text x="505" y="129" font-size="9" fill="#75655a">modelo / servicio</text>
+    <rect x="200" y="95" width="160" height="44" rx="7" fill="#fde4e1" stroke="#b42318"/><text x="280" y="114">errorHandler</text><text x="280" y="129" font-size="9" fill="#75655a">{ error: { code, message } }</text>
+    <rect x="600" y="95" width="95" height="44" rx="7" fill="#e3f1e5" stroke="#2f7a3d"/><text x="647" y="114">res.json()</text><text x="647" y="129" font-size="9" fill="#75655a">{ data }</text>
+  </g>
+  <g stroke="#5a4a3f" stroke-width="1.2" marker-end="url(#a2)">
+    <line x1="83" y1="42" x2="92" y2="42"/><line x1="171" y1="42" x2="180" y2="42"/><line x1="259" y1="42" x2="268" y2="42"/>
+    <line x1="347" y1="42" x2="356" y2="42"/><line x1="435" y1="42" x2="444" y2="42"/><line x1="523" y1="42" x2="532" y2="42"/>
+    <line x1="611" y1="42" x2="620" y2="42"/>
+    <path d="M658,64 L658,80 L505,80 L505,94" fill="none"/>
+    <line x1="565" y1="117" x2="599" y2="117"/>
+    <line x1="444" y1="117" x2="361" y2="117"/>
+  </g>
+  <text x="402" y="110" font-size="9" fill="#b42318" text-anchor="middle">next(error)</text>
+</svg>
+<figcaption>Figura 9. Cadena de middlewares de una petición protegida (por ejemplo, <code>PATCH /admin/users/:id/role</code>).</figcaption>
+</figure>
+
+<p>Ejemplo de definición de rutas, donde se ve el orden de los middlewares:</p>
+<pre><code>// src/routes/recipe.routes.js
+router.get("/", listRecipesRules, validate, recipeController.getRecipes);
+router.post("/", authenticate, recipeRules, validate, recipeController.createRecipe);
+router.put("/:id", authenticate, idRule, recipeRules, validate, recipeController.updateRecipe);
+router.delete("/:id", authenticate, idRule, validate, recipeController.deleteRecipe);</code></pre>
+
+<h3>3.4 Diseño de la API REST</h3>
+<p>La API sigue las convenciones vistas en el Tema 4:</p>
+<ul>
+  <li><strong>Recursos en plural</strong> identificados por URL (<code>/recipes</code>, <code>/users</code>, <code>/reviews</code>) y sin verbos en las rutas: la acción la indica el método HTTP (GET, POST, PUT, PATCH y DELETE).</li>
+  <li><strong>Recursos anidados</strong> para las relaciones: <code>/recipes/:id/reviews</code> y <code>/recipes/:id/favorite</code>.</li>
+  <li><strong>Versionado en la URL</strong> (<code>/api/v1</code>) para poder introducir cambios sin romper clientes existentes.</li>
+  <li><strong>camelCase</strong> en los parámetros de la query (<code>maxTime</code>) y en el JSON (<code>prepTime</code>, <code>ratingAvg</code>).</li>
+  <li><strong>Formato de respuesta estándar:</strong> <code>{ "data": ..., "message": ... }</code>, con un objeto <code>pagination</code> en los listados.</li>
+  <li><strong>Errores consistentes</strong> con el código HTTP adecuado y el formato <code>{ "error": { "code", "message", "details" } }</code>.</li>
+</ul>
+<table>
+  <tr><th>Código</th><th>Cuándo se devuelve</th></tr>
+  <tr><td>200 / 201 / 204</td><td>Petición correcta, recurso creado, recurso eliminado</td></tr>
+  <tr><td>400</td><td>Validación fallida (con el detalle de cada campo) o identificador mal formado</td></tr>
+  <tr><td>401</td><td>Sin token, token manipulado o caducado, credenciales incorrectas</td></tr>
+  <tr><td>403</td><td>El usuario no es el propietario del recurso o no tiene el rol necesario</td></tr>
+  <tr><td>404 / 409</td><td>Recurso inexistente / email ya registrado o receta ya valorada</td></tr>
+  <tr><td>500</td><td>Error inesperado: se registra en el servidor y el cliente recibe un mensaje genérico</td></tr>
+</table>
+<p>La API tiene 24 endpoints agrupados en sistema, autenticación, recetas, reseñas, usuarios y administración. Están descritos en una especificación <strong>OpenAPI 3</strong> (<code>src/docs/openapi.yaml</code>) con <code>info</code>, <code>servers</code>, <code>tags</code>, <code>paths</code>, <code>components</code> (schemas, parámetros y respuestas reutilizables mediante <code>$ref</code>) y el esquema de seguridad <code>bearerAuth</code>. La especificación se carga con <code>yamljs</code> y se sirve con <code>swagger-ui-express</code> en <code>/api-docs</code>, desde donde se puede probar cualquier endpoint pulsando <em>Authorize</em> para introducir el token.</p>
+<figure>
+  <img src="img/swagger.png" alt="Swagger UI">
+  <figcaption>Figura 10. Documentación interactiva de la API con Swagger UI.</figcaption>
+</figure>
+
+<h3>3.5 Frontend</h3>
+<p>El frontend son siete páginas HTML (inicio, detalle, registro, login, editor, perfil y administración, más la página 404) que comparten una hoja de estilos y dos scripts comunes:</p>
+<ul>
+  <li><code>api.js</code>: guarda la sesión en <code>localStorage</code> y centraliza las peticiones en la función <code>apiRequest()</code>. Esta función añade la cabecera <code>Authorization: Bearer</code>, comprueba <code>response.ok</code> y convierte los errores de la API en excepciones que se capturan con <code>try/catch</code>. Las categorías se guardan en <code>sessionStorage</code> para no pedirlas en cada página.</li>
+  <li><code>ui.js</code>: funciones de interfaz reutilizables (cabecera según la sesión, tarjetas de recetas, paginación, mensajes, errores por campo y ventana de confirmación).</li>
+</ul>
+<p>Cada página tiene su propio script, que se ejecuta en el evento <code>DOMContentLoaded</code>, modifica el DOM (<code>createElement</code>, <code>textContent</code>, <code>classList</code>) y responde a eventos (<code>submit</code>, <code>click</code>, <code>change</code>) con <code>addEventListener</code>, sin manejadores en línea. El diseño es <em>mobile-first</em>: los estilos base son para móvil y las media queries de 768 px y 1024 px adaptan la maquetación con Flexbox y CSS Grid (<code>repeat(auto-fill, minmax(250px, 1fr))</code> para las tarjetas). En móvil la navegación se convierte en un menú hamburguesa.</p>
+
+<!-- ======================= 4. BASE DE DATOS ======================= -->
+<h2>4. Base de datos</h2>
+
+<h3>4.1 Elección de MongoDB</h3>
+<p>Se ha elegido una base de datos <strong>NoSQL documental (MongoDB)</strong> por las siguientes razones:</p>
+<ul>
+  <li>Una receta es un objeto con <strong>listas anidadas</strong> (ingredientes, pasos y etiquetas) que se leen siempre junto con la receta. En un documento se guardan de forma natural, sin tablas intermedias ni <em>joins</em>.</li>
+  <li>El <strong>esquema flexible</strong> permite evolucionar el modelo (por ejemplo, añadir la imagen o la biografía) sin migraciones.</li>
+  <li><strong>Mongoose</strong> aporta lo que MongoDB no impone por sí mismo: esquemas con tipos y validaciones, valores por defecto, referencias entre documentos y <code>populate</code> para resolverlas.</li>
+  <li>Despliegue sencillo: imagen oficial <code>mongo</code> para Docker y MongoDB Atlas para trabajar en local.</li>
+</ul>
+
+<h3>4.2 Modelo de datos</h3>
+<figure>
+<svg viewBox="0 0 700 312" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="a3" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#5a4a3f"/></marker></defs>
+  <!-- users -->
+  <rect x="10" y="20" width="200" height="200" rx="8" fill="#fff" stroke="#2b211a" stroke-width="1.5"/>
+  <rect x="10" y="20" width="200" height="28" rx="8" fill="#c2410c"/>
+  <text x="110" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">users</text>
+  <g font-size="10.5" fill="#2b211a">
+    <text x="20" y="66">_id : ObjectId</text>
+    <text x="20" y="84">name : String (2-50)</text>
+    <text x="20" y="102">email : String (único)</text>
+    <text x="20" y="120">password : String (hash bcrypt)</text>
+    <text x="20" y="138">role : "user" | "admin"</text>
+    <text x="20" y="156">bio : String (≤ 300)</text>
+    <text x="20" y="174" fill="#9a3412">favorites : [ObjectId → recipes]</text>
+    <text x="20" y="192">createdAt, updatedAt</text>
+  </g>
+  <!-- recipes -->
+  <rect x="250" y="20" width="210" height="270" rx="8" fill="#fff" stroke="#2b211a" stroke-width="1.5"/>
+  <rect x="250" y="20" width="210" height="28" rx="8" fill="#c2410c"/>
+  <text x="355" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">recipes</text>
+  <g font-size="10.5" fill="#2b211a">
+    <text x="260" y="66">_id : ObjectId</text>
+    <text x="260" y="84">title : String (3-100)</text>
+    <text x="260" y="102">description : String</text>
+    <text x="260" y="120">ingredients : [String]</text>
+    <text x="260" y="138">steps : [String]</text>
+    <text x="260" y="156">prepTime : Number (min)</text>
+    <text x="260" y="174">servings : Number</text>
+    <text x="260" y="192">difficulty : enum</text>
+    <text x="260" y="210">category : enum</text>
+    <text x="260" y="228">tags : [String] · imageUrl</text>
+    <text x="260" y="246" fill="#9a3412">author : ObjectId → users</text>
+    <text x="260" y="264" fill="#4d6b2f">ratingAvg, ratingCount</text>
+    <text x="260" y="282">createdAt, updatedAt</text>
+  </g>
+  <!-- reviews -->
+  <rect x="500" y="20" width="190" height="160" rx="8" fill="#fff" stroke="#2b211a" stroke-width="1.5"/>
+  <rect x="500" y="20" width="190" height="28" rx="8" fill="#c2410c"/>
+  <text x="595" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">reviews</text>
+  <g font-size="10.5" fill="#2b211a">
+    <text x="510" y="66">_id : ObjectId</text>
+    <text x="510" y="84" fill="#9a3412">recipe : ObjectId → recipes</text>
+    <text x="510" y="102" fill="#9a3412">user : ObjectId → users</text>
+    <text x="510" y="120">rating : Number (1-5)</text>
+    <text x="510" y="138">comment : String (≤ 500)</text>
+    <text x="510" y="156">createdAt, updatedAt</text>
+  </g>
+  <!-- relations -->
+  <g stroke="#5a4a3f" stroke-width="1.3" fill="none" marker-end="url(#a3)">
+    <path d="M210,174 L248,174"/>
+    <path d="M250,246 L232,246 L232,205 L212,205"/>
+    <path d="M500,84 L462,84"/>
+    <path d="M595,180 L595,302 L110,302 L110,222"/>
+  </g>
+  <g font-size="9.5" fill="#5a4a3f" text-anchor="middle">
+    <text x="229" y="168">N : M</text>
+    <text x="231" y="262">N : 1</text>
+    <text x="481" y="78">N : 1</text>
+    <text x="612" y="250">N : 1</text>
+  </g>
+</svg>
+<figcaption>Figura 11. Colecciones y relaciones (las flechas indican referencias por ObjectId).</figcaption>
+</figure>
+
+<table>
+  <tr><th>Relación</th><th>Tipo</th><th>Implementación</th></tr>
+  <tr><td>Usuario → recetas que publica</td><td>1 : N</td><td>Campo <code>author</code> en cada receta (referencia a <code>users</code>)</td></tr>
+  <tr><td>Receta → reseñas</td><td>1 : N</td><td>Campo <code>recipe</code> en cada reseña</td></tr>
+  <tr><td>Usuario → reseñas que escribe</td><td>1 : N</td><td>Campo <code>user</code> en cada reseña</td></tr>
+  <tr><td>Usuarios ↔ recetas favoritas</td><td>N : M</td><td>Array <code>favorites</code> de ObjectId dentro del usuario</td></tr>
+</table>
+
+<h3>4.3 Relaciones e integridad</h3>
+<p>Las referencias se resuelven con <code>populate</code> de Mongoose y solo se seleccionan los campos necesarios. Por ejemplo, <code>populate("author", "name")</code> devuelve el nombre del autor pero nunca su email ni su contraseña.</p>
+<p>MongoDB no tiene claves foráneas, así que la <strong>integridad referencial se mantiene desde la aplicación</strong>, en <code>src/services/recipe.service.js</code>:</p>
+<ul>
+  <li>Al borrar una receta se borran sus reseñas y se quita de los favoritos de todos los usuarios.</li>
+  <li>Al borrar un usuario se borran sus recetas (con lo anterior) y sus reseñas, y se recalcula la media de las recetas que había valorado.</li>
+  <li>Las reglas de negocio se comprueban en el controlador antes de escribir: una única reseña por usuario y receta (<code>409</code>) y no valorar la receta propia (<code>403</code>). El email del usuario tiene un índice único.</li>
+</ul>
+<p><strong>Desnormalización controlada:</strong> cada receta guarda <code>ratingAvg</code> y <code>ratingCount</code>. Así el listado puede ordenar por valoración sin consultar todas las reseñas. Estos campos se recalculan cada vez que se crea o borra una reseña y el cliente nunca puede fijarlos.</p>
+<pre><code>// src/services/recipe.service.js
+export async function updateRecipeRating(recipeId) {
+  const reviews = await Review.find({ recipe: recipeId });
+  const total = reviews.reduce((sum, review) =&gt; sum + review.rating, 0);
+  const average = reviews.length &gt; 0 ? total / reviews.length : 0;
+  await Recipe.findByIdAndUpdate(recipeId, {
+    ratingAvg: Math.round(average * 10) / 10,
+    ratingCount: reviews.length,
+  });
+}</code></pre>
+
+<h3>4.4 Consultas: búsqueda, filtros y paginación</h3>
+<p>El listado construye el filtro de MongoDB a partir de la query string ya validada y usa las funciones de Mongoose para ordenar y paginar (<code>sort</code>, <code>skip</code>, <code>limit</code>, <code>countDocuments</code>). El texto de búsqueda se <strong>escapa</strong> antes de usarlo en la expresión regular para que se busque literalmente. Así una búsqueda como <code>.*</code> no devuelve todas las recetas ni permite expresiones costosas.</p>
+<pre><code>if (q) {
+  const regex = { $regex: escapeRegex(q), $options: "i" };
+  filter.$or = [{ title: regex }, { tags: regex }, { ingredients: regex }];
+}
+if (category) filter.category = category;
+if (maxTime) filter.prepTime = { $lte: Number(maxTime) };
+
+const recipes = await Recipe.find(filter).sort(order).skip(skip).limit(limit).populate("author", "name");</code></pre>
+
+<!-- ======================= 5. SEGURIDAD ======================= -->
+<h2>5. Medidas de seguridad</h2>
+<p>La seguridad se ha planteado con el principio de <strong>defensa en profundidad</strong> (varias capas: validación, autenticación, autorización y cabeceras) y con el de <strong>mínimo privilegio</strong> (cada usuario, y también cada contenedor, solo puede hacer lo estrictamente necesario).</p>
+
+<h3>5.1 Almacenamiento de contraseñas</h3>
+<p>Las contraseñas nunca se guardan en texto plano. Se transforman con <strong>bcrypt</strong> y 12 rondas (configurable con <code>SALT_ROUNDS</code>). bcrypt añade un <em>salt</em> aleatorio a cada hash, lo que impide los ataques con <em>rainbow tables</em>, y es deliberadamente lento para dificultar la fuerza bruta. Para comprobar una contraseña se usa <code>bcrypt.compare</code>. Además:</p>
+<ul>
+  <li>Se exigen entre 8 y 72 caracteres con al menos una letra y un número. El máximo de 72 se debe a que bcrypt solo procesa los primeros 72 bytes.</li>
+  <li>El campo <code>password</code> nunca se incluye en las respuestas: los usuarios se devuelven mediante la función <code>userResponse()</code> y las consultas del middleware usan <code>select("-password")</code>.</li>
+  <li>Cambiar la contraseña o borrar la cuenta exige introducir la contraseña actual.</li>
+</ul>
+
+<h3>5.2 Autenticación basada en tokens (JWT)</h3>
+<figure>
+<svg viewBox="0 0 700 175" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="a4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5a4a3f"/></marker></defs>
+  <rect x="10" y="10" width="120" height="155" rx="8" fill="#fdf3ea" stroke="#c2410c"/>
+  <text x="70" y="32" text-anchor="middle" font-size="12" font-weight="700">Navegador</text>
+  <rect x="570" y="10" width="120" height="155" rx="8" fill="#f4ede3" stroke="#2b211a"/>
+  <text x="630" y="32" text-anchor="middle" font-size="12" font-weight="700">API</text>
+  <g font-size="10" fill="#2b211a">
+    <line x1="130" y1="52" x2="568" y2="52" stroke="#5a4a3f" marker-end="url(#a4)"/>
+    <text x="350" y="47" text-anchor="middle">1. POST /auth/login { email, password }</text>
+    <text x="630" y="72" text-anchor="middle" font-size="9">2. bcrypt.compare</text>
+    <text x="630" y="84" text-anchor="middle" font-size="9">jwt.sign({ id, role })</text>
+    <line x1="568" y1="96" x2="132" y2="96" stroke="#5a4a3f" marker-end="url(#a4)"/>
+    <text x="350" y="91" text-anchor="middle">3. { data: { token, user } } → localStorage</text>
+    <line x1="130" y1="128" x2="568" y2="128" stroke="#5a4a3f" marker-end="url(#a4)"/>
+    <text x="350" y="123" text-anchor="middle">4. Authorization: Bearer &lt;token&gt; en cada petición protegida</text>
+    <text x="630" y="146" text-anchor="middle" font-size="9">5. jwt.verify + buscar</text>
+    <text x="630" y="158" text-anchor="middle" font-size="9">usuario en la BD</text>
+  </g>
+</svg>
+<figcaption>Figura 12. Flujo de autenticación con JWT.</figcaption>
+</figure>
+<ul>
+  <li>Tras el registro o el login, el servidor firma un <strong>JWT</strong> (HS256) con el id y el rol del usuario y una caducidad de 2 horas. El secreto se lee de la variable de entorno <code>JWT_SECRET</code>: la aplicación no arranca si no está definida.</li>
+  <li>El cliente guarda el token en <code>localStorage</code> y lo envía en la cabecera <code>Authorization: Bearer</code>. Al no viajar en una cookie, el navegador no lo envía automáticamente a otros sitios, por lo que la API no es vulnerable a <strong>CSRF</strong>.</li>
+  <li>El middleware <code>authenticate</code> verifica la firma y la caducidad con <code>jwt.verify</code> y, además, <strong>busca al usuario en la base de datos</strong>. Así, si un administrador borra una cuenta o cambia un rol, el cambio tiene efecto inmediato aunque el token siga vigente. Esto compensa una de las limitaciones de los JWT: no se pueden revocar.</li>
+  <li>El login responde con un <strong>mensaje genérico</strong> (“Email o contraseña incorrectos”) para no revelar qué emails están registrados.</li>
+</ul>
+
+<h3>5.3 Autorización</h3>
+<p>Se combinan los dos modelos de autorización vistos en el Tema 6:</p>
+<ul>
+  <li><strong>RBAC (control basado en roles):</strong> el middleware <code>authorize("admin")</code> protege todo el router <code>/api/v1/admin</code>. Un usuario sin ese rol recibe <code>403</code>.</li>
+  <li><strong>Control basado en propiedad:</strong> la función <code>isOwnerOrAdmin(user, ownerId)</code> permite editar o borrar una receta o una reseña solo a su autor o a un administrador.</li>
+</ul>
+<pre><code>export function authorize(...roles) {
+  return (req, res, next) =&gt; {
+    if (!roles.includes(req.user.role)) {
+      return next(httpError(403, "No tienes permisos para realizar esta acción"));
+    }
+    next();
+  };
+}
+router.use(authenticate, authorize("admin"));   // src/routes/admin.routes.js</code></pre>
+<p>También se aplican salvaguardas de negocio: un administrador no puede quitarse su propio rol ni borrar su propia cuenta desde el panel. Así se evita dejar la plataforma sin administradores.</p>
+
+<h3>5.4 Prevención de ataques comunes</h3>
+<table>
+  <tr><th style="width:22%">Amenaza</th><th>Medida aplicada</th></tr>
+  <tr><td>Cross-Site Scripting (XSS)</td><td>Todo texto introducido por usuarios (títulos, ingredientes, comentarios, nombres) se <strong>escapa</strong> con <code>escapeHtml()</code> o se inserta con <code>textContent</code> antes de mostrarlo. La cabecera <strong>Content-Security-Policy</strong> de helmet solo permite scripts del propio dominio (<code>script-src 'self'</code>), por lo que no se ejecutaría JavaScript inyectado. Las URL de imagen solo se aceptan con <code>https://</code>, lo que descarta <code>javascript:</code>.</td></tr>
+  <tr><td>Inyección (NoSQL)</td><td>Equivalente a la inyección SQL en MongoDB: enviar objetos como <code>{"$ne": null}</code> en lugar de texto. Lo impide <code>express-validator</code>, que exige que cada campo sea del tipo esperado (<code>isString</code>, <code>isInt</code>, <code>isIn</code>, <code>isMongoId</code>) antes de llegar a la consulta. Mongoose, además, convierte los valores al tipo del esquema.</td></tr>
+  <tr><td>Asignación masiva</td><td>Los controladores copian solo los campos permitidos: no se puede registrar un usuario con <code>role: "admin"</code> ni fijar el autor o la valoración de una receta.</td></tr>
+  <tr><td>CSRF</td><td>No aplica al usar tokens en la cabecera <code>Authorization</code> en lugar de cookies. CORS restringe además qué orígenes pueden leer las respuestas.</td></tr>
+  <tr><td>Clickjacking</td><td>helmet envía <code>X-Frame-Options</code> y <code>frame-ancestors 'self'</code>: la web no puede incrustarse en un iframe de otro sitio.</td></tr>
+  <tr><td>Path traversal</td><td>Los ficheros se sirven con <code>express.static</code> (que normaliza las rutas) y <code>sendFile</code> solo se usa con una ruta fija (la página 404).</td></tr>
+  <tr><td>Redirección abierta</td><td>El parámetro <code>?next=</code> del login solo acepta rutas internas que empiezan por <code>/</code>.</td></tr>
+  <tr><td>Exposición de información</td><td>El middleware de errores nunca envía trazas al cliente y en producción oculta el mensaje de los errores 500. Se elimina la cabecera <code>X-Powered-By</code>.</td></tr>
+  <tr><td>Peticiones abusivas</td><td>Límite de 100 kb en el cuerpo JSON, longitudes máximas en todos los campos y paginación con un máximo de 50 elementos.</td></tr>
+</table>
+
+<h3>5.5 Configuración segura</h3>
+<ul>
+  <li><strong>Cabeceras HTTP con helmet:</strong> Content-Security-Policy, X-Frame-Options, X-Content-Type-Options: nosniff, Strict-Transport-Security y Referrer-Policy, entre otras.</li>
+  <li><strong>CORS</strong> configurado con un origen permitido explícito (<code>CORS_ORIGIN</code>), métodos y cabeceras concretos, en lugar de <code>cors()</code> abierto.</li>
+  <li><strong>Secretos en variables de entorno:</strong> el fichero <code>.env</code> está en <code>.gitignore</code> y en <code>.dockerignore</code>. El repositorio solo incluye <code>.env.example</code> con valores de ejemplo.</li>
+  <li><strong>Contenedores:</strong> la aplicación se ejecuta con el usuario sin privilegios <code>node</code>, la imagen no contiene secretos y MongoDB no publica su puerto: solo es accesible desde la red interna de Docker y con usuario y contraseña.</li>
+</ul>
+
+<h3>5.6 Limitaciones conocidas</h3>
+<div class="note">
+  <ul style="margin:0">
+    <li><strong>Token en localStorage:</strong> es accesible desde JavaScript, así que un XSS podría robarlo. Se mitiga con el escapado sistemático y la CSP. La alternativa sería una cookie <code>HttpOnly</code> con <code>SameSite=Strict</code>, pero exigiría protección CSRF adicional.</li>
+    <li><strong>Sin HTTPS en local:</strong> en producción la aplicación debe ir detrás de un proxy inverso (por ejemplo, NGINX) con un certificado de Let's Encrypt.</li>
+    <li><strong>Sin límite de intentos de login</strong> ni <em>refresh tokens</em>. Quedan como mejoras futuras (apartado 9).</li>
+  </ul>
+</div>
+
+<!-- ======================= 6. DESPLIEGUE ======================= -->
+<h2>6. Despliegue con contenedores</h2>
+
+<h3>6.1 Entornos</h3>
+<table>
+  <tr><th>Entorno</th><th>Cómo se ejecuta</th><th>Configuración</th></tr>
+  <tr><td>Desarrollo</td><td><code>npm run dev</code> (Node con recarga automática) contra MongoDB Atlas o un MongoDB local</td><td><code>.env</code> propio de cada desarrollador, logs detallados (<code>morgan dev</code>) y mensajes de error completos</td></tr>
+  <tr><td>Producción</td><td><code>docker compose up -d --build</code></td><td><code>NODE_ENV=production</code>, logs en formato <code>combined</code>, errores 500 genéricos y secretos inyectados como variables de entorno</td></tr>
+</table>
+
+<h3>6.2 Dockerfile</h3>
+<pre><code>FROM node:24-slim
+LABEL org.opencontainers.image.title="Recetea" ...
+ENV NODE_ENV=production
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev &amp;&amp; npm cache clean --force
+COPY src ./src
+COPY public ./public
+COPY scripts ./scripts
+USER node
+EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD node -e "fetch('http://localhost:3000/api/v1/health').then(...)"
+CMD ["node", "src/server.js"]</code></pre>
+<p>Buenas prácticas del Tema 7 aplicadas:</p>
+<ul>
+  <li><strong>Versión de la imagen base fijada</strong> y variante <code>slim</code>: más ligera que la completa y basada en glibc, compatible con el módulo nativo de bcrypt.</li>
+  <li><strong>Orden de capas para la caché:</strong> primero <code>package.json</code> y <code>package-lock.json</code> y la instalación. Si solo cambia el código, no se reinstalan las dependencias.</li>
+  <li><code>npm ci --omit=dev</code> (instalación reproducible a partir del lock) y limpieza de la caché de npm en el mismo <code>RUN</code>.</li>
+  <li><code>.dockerignore</code> para reducir el <em>build context</em> y no copiar <code>node_modules</code>, <code>.env</code>, <code>.git</code> ni la documentación.</li>
+  <li><strong>Usuario no root</strong> (<code>USER node</code>), <code>LABEL</code> con metadatos y <strong>HEALTHCHECK</strong> que comprueba la API y la conexión con la base de datos.</li>
+</ul>
+
+<h3>6.3 Docker Compose</h3>
+<p><code>docker-compose.yml</code> define una aplicación multi-contenedor que se levanta con un solo comando:</p>
+<table>
+  <tr><th>Elemento</th><th>Configuración</th></tr>
+  <tr><td>Servicio <code>mongo</code></td><td>Imagen oficial <code>mongo:7.0</code>, usuario y contraseña de administración desde <code>.env</code>, <em>healthcheck</em> con <code>mongosh</code> y sin puertos publicados en el host</td></tr>
+  <tr><td>Servicio <code>app</code></td><td>Construido con el Dockerfile. Arranca cuando MongoDB está sano (<code>depends_on: condition: service_healthy</code>) y publica el puerto <code>3000:3000</code>. Si se cae, se reinicia (<code>restart: unless-stopped</code>)</td></tr>
+  <tr><td>Red <code>recetea-net</code></td><td>Red <em>bridge</em> privada: la aplicación encuentra a la base de datos por su nombre de servicio (<code>mongodb://...@mongo:27017</code>)</td></tr>
+  <tr><td>Volumen <code>mongo-data</code></td><td><em>Named volume</em> montado en <code>/data/db</code>: los datos persisten aunque se borre o recree el contenedor</td></tr>
+  <tr><td>Variables</td><td>Se leen de <code>.env</code>. <code>JWT_SECRET</code> es obligatorio (<code>${JWT_SECRET:?...}</code>): si no se define, Compose no arranca</td></tr>
+</table>
+<p>Al arrancar por primera vez con la base de datos vacía, la aplicación carga datos de demostración (cuatro usuarios, catorce recetas y diecinueve valoraciones), de modo que la demo funciona al instante. Esto se controla con la variable <code>SEED_DEMO_DATA</code>. Ante <code>docker stop</code>, el servidor captura <code>SIGTERM</code> y cierra la conexión con MongoDB de forma ordenada.</p>
+
+<h3>6.4 Integración continua</h3>
+<p>El flujo de GitHub Actions <code>.github/workflows/ci.yml</code> se ejecuta en cada <em>push</em> y <em>pull request</em> a <code>main</code> y <code>develop</code>. Instala las dependencias con <code>npm ci</code> y comprueba la sintaxis de todos los ficheros JavaScript. Después levanta el proyecto con Docker Compose y verifica con cURL que <code>/health</code>, el listado de recetas y el login responden correctamente. Así, ninguna rama se fusiona si rompe la instalación o el despliegue.</p>
+
+<!-- ======================= 7. EQUIPO ======================= -->
+<h2>7. Trabajo en equipo</h2>
+<p>El proyecto se ha desarrollado con <strong>Git y GitHub</strong> siguiendo <strong>Gitflow</strong>, tal y como se describe en <code>CONTRIBUTING.md</code>:</p>
+<ul>
+  <li><code>main</code> contiene siempre la versión estable y entregable. <code>develop</code> es la rama de integración y cada funcionalidad se desarrolla en una rama <code>feature/...</code> creada desde <code>develop</code>.</li>
+  <li>La integración se hace mediante <strong>pull requests</strong> revisadas por otro miembro del equipo, con la comprobación automática de GitHub Actions superada.</li>
+  <li>Commits pequeños y cohesivos con mensajes descriptivos y un prefijo de tipo (<code>feat:</code>, <code>fix:</code>, <code>docs:</code>, <code>style:</code>…).</li>
+  <li>Tareas gestionadas como <em>issues</em> asignadas a cada miembro. <code>.gitignore</code> excluye <code>node_modules</code>, <code>.env</code> y los logs.</li>
+</ul>
+<table>
+  <tr><th>Miembro</th><th>Responsabilidades principales</th></tr>
+  <tr><td>Víctor Hernández Enciso</td><td>Autenticación y autorización (JWT, bcrypt, RBAC y propiedad), middlewares de seguridad y validación, API de administración</td></tr>
+  <tr><td>Joaquín Álvarez Julia</td><td>Frontend: maquetación HTML, CSS responsive, JavaScript de las páginas y consumo de la API con Fetch</td></tr>
+  <tr><td>Mikel Echarri Richard</td><td>Modelos de Mongoose, API de recetas, valoraciones y favoritos, datos de demo, Docker y Docker Compose y documentación (OpenAPI, README e informe)</td></tr>
+</table>
+
+<!-- ======================= 8. PRUEBAS ======================= -->
+<h2>8. Pruebas realizadas</h2>
+<p>La aplicación se ha probado de forma funcional desde el navegador, desde Swagger UI y con peticiones cURL a la API, cubriendo tanto los casos correctos como los de error. Se han verificado, entre otros, los siguientes escenarios:</p>
+<table>
+  <tr><th>Área</th><th>Escenario</th><th>Resultado esperado</th><th></th></tr>
+  <tr><td rowspan="5">Autenticación</td><td>Registro válido</td><td>201, token, rol <code>user</code>, sin contraseña en la respuesta</td><td class="ok">✔</td></tr>
+  <tr><td>Registro con <code>"role": "admin"</code></td><td>Se ignora: el usuario se crea con rol <code>user</code></td><td class="ok">✔</td></tr>
+  <tr><td>Email duplicado / datos inválidos</td><td>409 / 400 con el detalle de cada campo</td><td class="ok">✔</td></tr>
+  <tr><td>Login incorrecto (email o contraseña)</td><td>401 con el mismo mensaje genérico en ambos casos</td><td class="ok">✔</td></tr>
+  <tr><td>Login con <code>{"$ne": null}</code></td><td>400 (inyección NoSQL bloqueada)</td><td class="ok">✔</td></tr>
+  <tr><td rowspan="2">Tokens</td><td>Sin token / token manipulado</td><td>401</td><td class="ok">✔</td></tr>
+  <tr><td>Token de un usuario borrado / rol cambiado</td><td>401 / el nuevo rol se aplica de inmediato</td><td class="ok">✔</td></tr>
+  <tr><td rowspan="4">Recetas</td><td>Crear sin sesión / con datos inválidos</td><td>401 / 400 (incluida URL <code>javascript:</code>)</td><td class="ok">✔</td></tr>
+  <tr><td>Fijar autor o valoración desde el cliente</td><td>Se ignoran</td><td class="ok">✔</td></tr>
+  <tr><td>Editar o borrar la receta de otro usuario</td><td>403 (el administrador sí puede)</td><td class="ok">✔</td></tr>
+  <tr><td>Búsqueda, filtros, orden y paginación; búsqueda <code>.*</code></td><td>Resultados correctos; <code>.*</code> se busca literalmente</td><td class="ok">✔</td></tr>
+  <tr><td rowspan="3">Valoraciones</td><td>Valorar la propia receta / valorar dos veces</td><td>403 / 409</td><td class="ok">✔</td></tr>
+  <tr><td>Crear y borrar reseñas</td><td>La media y el número se recalculan</td><td class="ok">✔</td></tr>
+  <tr><td>Comentario con <code>&lt;script&gt;</code></td><td>Se muestra como texto, no se ejecuta</td><td class="ok">✔</td></tr>
+  <tr><td rowspan="3">Usuarios y admin</td><td>Perfil público</td><td>Sin email ni favoritos; estadísticas correctas</td><td class="ok">✔</td></tr>
+  <tr><td>Rutas <code>/admin</code> sin sesión / como usuario</td><td>401 / 403</td><td class="ok">✔</td></tr>
+  <tr><td>Borrar usuario (admin) o la cuenta propia</td><td>Borrado en cascada de recetas, reseñas y favoritos</td><td class="ok">✔</td></tr>
+  <tr><td rowspan="2">General</td><td>Cabeceras de seguridad</td><td>CSP, nosniff, X-Frame-Options; sin X-Powered-By</td><td class="ok">✔</td></tr>
+  <tr><td>JSON mal formado / ruta inexistente</td><td>400 / 404 en JSON (API) o página 404 (web)</td><td class="ok">✔</td></tr>
+</table>
+<p>En el navegador se ha comprobado además que la consola no muestra errores ni bloqueos de la política de seguridad de contenidos, y que la interfaz se adapta a anchos de móvil (390 px), tablet y escritorio.</p>
+
+<!-- ======================= 9. CONCLUSIONES ======================= -->
+<h2>9. Conclusiones y trabajo futuro</h2>
+<h3>Conclusiones</h3>
+<p>Recetea cumple los requisitos del trabajo: un frontend en HTML, CSS y JavaScript que consume una API REST hecha con Node.js y Express según el patrón MVC, persistencia en MongoDB con Mongoose, autenticación con JWT y bcrypt, autorización por roles y por propiedad, medidas de seguridad frente a los ataques más comunes, despliegue con Docker Compose y documentación de la API con OpenAPI y Swagger.</p>
+<p>Los aspectos que más nos han aportado han sido:</p>
+<ul>
+  <li><strong>Separar responsabilidades</strong> (rutas, middlewares, validadores, controladores, servicios y modelos) hace que cada pieza sea fácil de entender, probar y repartir entre los miembros del equipo.</li>
+  <li><strong>Diseñar primero la API</strong> (rutas, códigos de estado y formato de respuesta) permitió avanzar en paralelo en el frontend y el backend.</li>
+  <li><strong>La seguridad es transversal:</strong> no basta con un middleware. Hay que validar cada entrada, comprobar permisos en cada acción, escapar cada salida y configurar bien el despliegue.</li>
+  <li>Con una base de datos sin claves foráneas, <strong>la integridad pasa a ser responsabilidad de la aplicación</strong>, como se ve en los borrados en cascada.</li>
+  <li><strong>Docker</strong> elimina el “en mi máquina funciona”: cualquier miembro levanta el entorno completo con un solo comando.</li>
+</ul>
+<h3>Trabajo futuro</h3>
+<ul>
+  <li>Limitar los intentos de inicio de sesión (<em>rate limiting</em>) y añadir <em>refresh tokens</em> en cookies <code>HttpOnly</code>.</li>
+  <li>Despliegue en la nube detrás de NGINX con HTTPS (Let's Encrypt) y un entorno de <em>staging</em>.</li>
+  <li>Subida de imágenes al servidor, con validación de tipo y tamaño.</li>
+  <li>Pruebas automatizadas (unitarias, de integración y E2E) ejecutadas en GitHub Actions.</li>
+  <li>Funciones sociales: seguir a otros cocineros, colecciones de recetas y notificaciones.</li>
+</ul>
+
+</body>
+</html>
