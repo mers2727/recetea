@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receta · Recetea</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="container page">
+    <a href="/" class="back-link">← Volver a las recetas</a>
+    <div id="message"></div>
+
+    <article id="recipe" class="hidden">
+      <div class="recipe-header">
+        <div id="recipe-cover"></div>
+        <div class="recipe-info">
+          <a id="recipe-category" class="badge" href="/"></a>
+          <h1 id="recipe-title"></h1>
+          <p class="description" id="recipe-description"></p>
+          <ul class="meta-list">
+            <li><strong>Tiempo</strong><span id="recipe-time"></span></li>
+            <li><strong>Raciones</strong><span id="recipe-servings"></span></li>
+            <li><strong>Dificultad</strong><span id="recipe-difficulty"></span></li>
+            <li><strong>Valoración</strong><span id="recipe-rating"></span></li>
+          </ul>
+          <p class="author-line" id="recipe-author"></p>
+          <div class="tag-list" id="recipe-tags"></div>
+          <div class="recipe-actions">
+            <button type="button" class="btn btn-secondary btn-favorite" id="favorite-button">♡ Guardar en favoritas</button>
+            <a class="btn btn-secondary hidden" id="edit-button">Editar</a>
+            <button type="button" class="btn btn-danger hidden" id="delete-button">Eliminar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="recipe-body">
+        <section class="panel">
+          <h2>Ingredientes</h2>
+          <ul class="ingredient-list" id="recipe-ingredients"></ul>
+        </section>
+        <section class="panel">
+          <h2>Preparación</h2>
+          <ol class="step-list" id="recipe-steps"></ol>
+        </section>
+      </div>
+
+      <section class="reviews" aria-labelledby="reviews-title">
+        <h2 id="reviews-title">Valoraciones</h2>
+        <div class="reviews-summary" id="reviews-summary"></div>
+
+        <div id="review-form-area"></div>
+        <div id="reviews-list"></div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/receta.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Recetea: descubre, comparte y valora recetas de cocina.">
+  <title>Recetea · Recetas para compartir</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Cocina, comparte y descubre recetas</h1>
+        <p>Recetas caseras publicadas por la comunidad: busca por ingrediente, filtra por tiempo y dificultad y guarda tus favoritas.</p>
+        <form class="search-form" id="search-form" role="search">
+          <input type="search" id="search-input" name="q" maxlength="60" aria-label="Buscar recetas" placeholder="Busca «tortilla», «huevo», «vegano»…">
+          <button type="submit" class="btn btn-primary">Buscar</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="container page">
+      <form class="filters" id="filters-form">
+        <div>
+          <label for="filter-category">Categoría</label>
+          <select id="filter-category" name="category">
+            <option value="">Todas</option>
+          </select>
+        </div>
+        <div>
+          <label for="filter-difficulty">Dificultad</label>
+          <select id="filter-difficulty" name="difficulty">
+            <option value="">Cualquiera</option>
+          </select>
+        </div>
+        <div>
+          <label for="filter-time">Tiempo máximo</label>
+          <select id="filter-time" name="maxTime">
+            <option value="">Sin límite</option>
+            <option value="15">15 minutos</option>
+            <option value="30">30 minutos</option>
+            <option value="60">1 hora</option>
+            <option value="120">2 horas</option>
+          </select>
+        </div>
+        <div>
+          <label for="filter-sort">Ordenar por</label>
+          <select id="filter-sort" name="sort">
+            <option value="recent">Más recientes</option>
+            <option value="rating">Mejor valoradas</option>
+            <option value="quick">Más rápidas</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="chips" id="category-chips"></div>
+
+      <div class="results-bar">
+        <h2 id="results-title">Recetas</h2>
+        <span class="muted" id="results-count"></span>
+      </div>
+
+      <div id="recipes">
+        <p class="loading">Cargando recetas…</p>
+      </div>
+      <div id="pagination"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/index.js"></script>
+</body>
+</html>

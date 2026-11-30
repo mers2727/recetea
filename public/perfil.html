@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil · Recetea</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="container page">
+    <div id="message"></div>
+
+    <div id="profile" class="hidden">
+      <section class="profile-card">
+        <div class="profile-main">
+          <div class="avatar" id="profile-avatar" aria-hidden="true"></div>
+          <div>
+            <h1 id="profile-name"></h1>
+            <p class="muted" id="profile-bio"></p>
+            <p class="muted" id="profile-since"></p>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="stat-value" id="stat-recipes">0</span><span class="stat-label">Recetas</span></div>
+          <div class="stat"><span class="stat-value" id="stat-rating">–</span><span class="stat-label">Nota media</span></div>
+          <div class="stat"><span class="stat-value" id="stat-reviews">0</span><span class="stat-label">Valoraciones</span></div>
+        </div>
+      </section>
+
+      <!-- Solo en el perfil propio -->
+      <div class="recipe-actions hidden" id="own-actions">
+        <button type="button" class="btn btn-secondary" id="toggle-settings">⚙ Ajustes de la cuenta</button>
+        <a href="/editor.html" class="btn btn-primary">+ Nueva receta</a>
+      </div>
+
+      <section class="settings hidden" id="settings">
+        <form class="form-card" id="profile-form" novalidate>
+          <h2>Editar perfil</h2>
+          <div class="field">
+            <label for="edit-name">Nombre</label>
+            <input type="text" id="edit-name" name="name" minlength="2" maxlength="50" required>
+            <span class="field-error" data-error-for="name"></span>
+          </div>
+          <div class="field">
+            <label for="edit-bio">Biografía</label>
+            <textarea id="edit-bio" name="bio" maxlength="300"></textarea>
+            <span class="field-error" data-error-for="bio"></span>
+          </div>
+          <button type="submit" class="btn btn-primary">Guardar perfil</button>
+        </form>
+
+        <form class="form-card" id="password-form" novalidate>
+          <h2>Cambiar contraseña</h2>
+          <div class="field">
+            <label for="current-password">Contraseña actual</label>
+            <input type="password" id="current-password" name="currentPassword" autocomplete="current-password" required>
+            <span class="field-error" data-error-for="currentPassword"></span>
+          </div>
+          <div class="field">
+            <label for="new-password">Nueva contraseña</label>
+            <input type="password" id="new-password" name="newPassword" autocomplete="new-password" minlength="8" required>
+            <span class="field-error" data-error-for="newPassword"></span>
+          </div>
+          <button type="submit" class="btn btn-primary">Cambiar contraseña</button>
+        </form>
+
+        <form class="form-card danger-zone" id="delete-form" novalidate>
+          <h2>Eliminar cuenta</h2>
+          <p class="muted">Se borrarán tu cuenta, tus recetas y tus valoraciones. No se puede deshacer.</p>
+          <div class="field">
+            <label for="delete-password">Confirma tu contraseña</label>
+            <input type="password" id="delete-password" name="password" autocomplete="current-password" required>
+            <span class="field-error" data-error-for="password"></span>
+          </div>
+          <button type="submit" class="btn btn-danger">Eliminar mi cuenta</button>
+        </form>
+      </section>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-tab="recipes" role="tab">Recetas publicadas</button>
+        <button type="button" class="tab hidden" data-tab="favorites" role="tab" id="favorites-tab">♥ Favoritas</button>
+      </div>
+
+      <div id="tab-content"></div>
+      <div id="pagination"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/perfil.js"></script>
+</body>
+</html>
